@@ -32,7 +32,7 @@ router.get('/:id', async(req,res,next)=>{
     try{
         const id = Number(req.params.id);
         if(!Number.isInteger(id)){
-            return res.status(400).json({error: 'id must be possitive', code: 400});
+            return res.status(400).json({error: 'id must be an integer', code: 400});
         }
         const planets = await readJson('planets.json');
         const planet = planets.find(p => p.id === id);
