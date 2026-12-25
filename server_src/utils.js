@@ -20,4 +20,8 @@ function getText(value){
     return typeof value === 'string' ? value.trim().toLocaleLowerCase() : '';
 }
 
-module.exports = {readJson, getPaging, getText};
+function matchesText(item, fields, q){
+    return fields.some(field => String(item[field] ?? '').toLowerCase().includes(q));
+}
+
+module.exports = {readJson, getPaging, getText, matchesText};
