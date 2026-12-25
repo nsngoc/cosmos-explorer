@@ -32,4 +32,9 @@ function pickFields(obj,fields){
     return result;
 }
 
-module.exports = {readJson, getPaging, getText, matchesText, pickFields};
+function pickRandom(list) {
+  if (!Array.isArray(list) || list.length === 0) return null;
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+module.exports = { readJson, getPaging, getText, matchesText, pickFields, pickRandom };

@@ -1,10 +1,10 @@
 [
   {
     "id": 1,
-    "title": "Ambient track 1 (replace with your track)",
-    "artist": null,
-    "license": null,
-    "source_url": null,
+    "title": "Relax Piano",
+    "artist": "PulseBox",
+    "license": "CC BY-ND 4.0",
+    "source_url": "https://freemusicarchive.org/music/pulsebox/single/relax-piano-1/",
     "audio_url": "/audio/ambient-1.mp3"
   }
 ]

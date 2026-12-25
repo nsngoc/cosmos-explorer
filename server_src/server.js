@@ -56,6 +56,8 @@ app.use('/api/media', createCollectionRouter({
 
 app.use('/api/search', require('./routes/search'));
 
+app.use('/api/hero', require('./routes/hero'));
+
 app.use('/api/music', createCollectionRouter({
   file: 'music.json',
   label: 'Track',
