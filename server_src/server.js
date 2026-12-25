@@ -19,6 +19,40 @@ app.use('/api/stars', require('./routes/stars'));
 app.use('/api/stars', require('./routes/stars'));
 app.use('/api/glossary', require('./routes/glossary'));
 
+const createCollectionRouter = require('./routes/collection');
+
+app.use('/api/gallery', createCollectionRouter({
+  file: 'gallery.json',
+  label: 'Photo',
+  listFields: ['id', 'title', 'subject', 'thumbnail'],
+  searchFields: ['title', 'caption', 'subject'],
+  filterFields: ['subject']
+}));
+
+app.use('/api/instruments', createCollectionRouter({
+  file: 'instruments.json',
+  label: 'Instrument',
+  listFields: ['id', 'name', 'type', 'thumbnail'],
+  searchFields: ['name', 'description', 'agency'],
+  filterFields: ['type']
+}));
+
+app.use('/api/missions', createCollectionRouter({
+  file: 'missions.json',
+  label: 'Mission',
+  listFields: ['id', 'name', 'agency', 'target', 'status', 'thumbnail'],
+  searchFields: ['name', 'summary', 'target', 'agency'],
+  filterFields: ['status', 'target']
+}));
+
+app.use('/api/media', createCollectionRouter({
+  file: 'media.json',
+  label: 'Title',
+  listFields: ['id', 'title', 'type', 'year', 'poster'],
+  searchFields: ['title', 'summary'],
+  filterFields: ['type']
+}));
+
 app.use((req,res)=>{
     res.status(404).json({error: 'Router not found', code: 404});
 });

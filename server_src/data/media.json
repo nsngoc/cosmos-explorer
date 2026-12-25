@@ -1,0 +1,6 @@
+[
+  { "id": 1, "title": "Cosmos: A Spacetime Odyssey", "type": "Documentary series", "year": 2014, "summary": "A 13-part series hosted by Neil deGrasse Tyson that explores the universe and the history of scientific discovery.", "link": null, "poster": null },
+  { "id": 2, "title": "Apollo 13", "type": "Film", "year": 1995, "summary": "A dramatization of the real 1970 Apollo 13 mission, in which the crew survived an in-flight emergency on the way to the Moon.", "link": null, "poster": null },
+  { "id": 3, "title": "Interstellar", "type": "Film", "year": 2014, "summary": "A science-fiction film about explorers who travel through a wormhole in search of a new home for humanity. Physicist Kip Thorne advised on its science.", "link": null, "poster": null },
+  { "id": 4, "title": "Stephen Hawking's Universe", "type": "Documentary series", "year": 1997, "summary": "A six-episode series made for PBS in which Stephen Hawking guides viewers through the history of astronomy, the Big Bang, dark matter, black holes and the search for a theory of everything.", "link": null, "poster": null }
+]

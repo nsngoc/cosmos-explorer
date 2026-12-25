@@ -24,4 +24,12 @@ function matchesText(item, fields, q){
     return fields.some(field => String(item[field] ?? '').toLowerCase().includes(q));
 }
 
-module.exports = {readJson, getPaging, getText, matchesText};
+function pickFields(obj,fields){
+    const result = {};
+    for (const field of fields){
+        result[field] = obj[field];
+    }
+    return result;
+}
+
+module.exports = {readJson, getPaging, getText, matchesText, pickFields};

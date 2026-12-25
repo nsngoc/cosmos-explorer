@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "Hubble Space Telescope", "type": "Space telescope", "agency": "NASA / ESA", "launched": 1990, "description": "Orbits Earth and has captured some of the sharpest visible-light images of the cosmos.", "image_url": null, "thumbnail": null },
+  { "id": 2, "name": "James Webb Space Telescope", "type": "Space telescope", "agency": "NASA / ESA / CSA", "launched": 2021, "description": "A large infrared telescope that studies the early universe, galaxies, stars and exoplanets.", "image_url": null, "thumbnail": null },
+  { "id": 3, "name": "Perseverance", "type": "Rover", "agency": "NASA", "launched": 2020, "description": "A rover exploring Jezero Crater on Mars, collecting rock samples and searching for signs of ancient life.", "image_url": null, "thumbnail": null }
+]
