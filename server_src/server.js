@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 
 const app = express();
 const PORT = 3000;
@@ -54,6 +55,16 @@ app.use('/api/media', createCollectionRouter({
 }));
 
 app.use('/api/search', require('./routes/search'));
+
+app.use('/api/music', createCollectionRouter({
+  file: 'music.json',
+  label: 'Track',
+  listFields: ['id', 'title', 'artist', 'audio_url'],
+  searchFields: ['title', 'artist'],
+  filterFields: []
+}));
+
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.use((req,res)=>{
     res.status(404).json({error: 'Router not found', code: 404});
