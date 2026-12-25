@@ -58,6 +58,8 @@ app.use('/api/search', require('./routes/search'));
 
 app.use('/api/hero', require('./routes/hero'));
 
+app.use('/api/auth', require('./routes/auth'));
+
 app.use('/api/music', createCollectionRouter({
   file: 'music.json',
   label: 'Track',
@@ -72,9 +74,13 @@ app.use((req,res)=>{
     res.status(404).json({error: 'Router not found', code: 404});
 });
 
-app.use((err,req,res,next)=>{
-    console.error(err);
-    res.status(500).json({error: 'Internal Server Error', code: 500});
+app.use((err, req, res, next) => {
+    const status = err.status || err.statusCode || 500;
+    if (status >= 500) console.error(err);
+        res.status(status).json({
+        error: status >= 500 ? 'Internal Server Error' : 'Bad request',
+        code: status
+    });
 });
 
 app.listen(PORT, ()=>{

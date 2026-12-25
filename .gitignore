@@ -3,3 +3,6 @@ build/
 .gradle/
 dist/
 *.log
+server_src/data/users.json
+server_src/data/sessions.json
+server_src/data/*.tmp
