@@ -53,6 +53,8 @@ app.use('/api/media', createCollectionRouter({
   filterFields: ['type']
 }));
 
+app.use('/api/search', require('./routes/search'));
+
 app.use((req,res)=>{
     res.status(404).json({error: 'Router not found', code: 404});
 });
