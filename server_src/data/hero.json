@@ -1,5 +1,5 @@
 {
-  "inspiration": "Chapters 1 to 6 follow the structure of the 1997 documentary series Stephen Hawking's Universe. Chapter 7 adds discoveries made since then, from NASA, ESA, LIGO, DESI and other research teams. All descriptions are written in our own words.",
+  "inspiration": "Chapters 1 to 6 follow the structure of the 1997 series Stephen Hawking's Universe. Chapter 7 adds what we have learned since, from NASA, ESA, LIGO, DESI and other teams. Every description is written in our own words.",
   "images": [
     {
       "url": "/images/hero/nebula-violet.jpg",
@@ -18,236 +18,312 @@
     }
   ],
   "questions": [
-    "Have you ever wondered where everything came from?",
-    "Did the universe have a beginning?",
-    "What were you made of, 13.8 billion years ago?",
+    "Where did everything come from?",
+    "Did time ever begin?",
+    "What were you, 13.8 billion years ago?",
     "Is most of the universe invisible?",
     "Can anything escape a black hole?",
-    "What came before the Big Bang?",
-    "Which ancient stars made the iron in your blood?",
+    "What came before the beginning?",
+    "Whose dying stars forged the iron in your blood?",
     "What is the oldest light you can still see?",
-    "How far back in time can we see today?",
-    "Is dark energy changing?",
-    "Why do two ways of measuring the universe disagree?"
+    "How far back in time can we look?",
+    "Is dark energy fading?",
+    "Why do two rulers measure the universe differently?"
   ],
   "chapters": [
-    { "number": 1, "title": "Seeing Is Believing", "theme": "How did we learn to look at the cosmos?" },
-    { "number": 2, "title": "The Big Bang", "theme": "Did the universe have a beginning?" },
-    { "number": 3, "title": "Cosmic Alchemy", "theme": "What is everything made of?" },
-    { "number": 4, "title": "On the Dark Side", "theme": "What will become of the universe?" },
-    { "number": 5, "title": "Black Holes and Beyond", "theme": "Are black holes real?" },
-    { "number": 6, "title": "An Answer to Everything", "theme": "Is there one theory of everything?" },
-    { "number": 7, "title": "New Eyes on the Cosmos", "theme": "What have we learned since the 1990s?" }
+    {
+      "number": 1,
+      "title": "Seeing Is Believing",
+      "theme": "How did we learn to look up?"
+    },
+    {
+      "number": 2,
+      "title": "The Big Bang",
+      "theme": "Did the universe begin?"
+    },
+    {
+      "number": 3,
+      "title": "Cosmic Alchemy",
+      "theme": "What is everything made of?"
+    },
+    {
+      "number": 4,
+      "title": "On the Dark Side",
+      "theme": "What becomes of the universe?"
+    },
+    {
+      "number": 5,
+      "title": "Black Holes and Beyond",
+      "theme": "Are black holes real?"
+    },
+    {
+      "number": 6,
+      "title": "An Answer to Everything",
+      "theme": "Is there one theory of everything?"
+    },
+    {
+      "number": 7,
+      "title": "New Eyes on the Cosmos",
+      "theme": "What have we seen since?"
+    }
   ],
   "steps": [
     {
-      "id": 1, "chapter": 1,
+      "id": 1,
+      "chapter": 1,
       "when": "Antiquity to the 1500s",
-      "title": "Is Earth the Center?",
-      "description": "Ancient thinkers measured the Earth and mapped the sky, and for many centuries the common model put Earth at the center of everything. In 1543 Copernicus argued that the Sun belongs at the center instead.",
-      "idea": "Our place in space is not special",
-      "fact": "Around 240 BC, Eratosthenes estimated the size of the Earth by comparing the shadows of sticks in two Egyptian cities."
+      "title": "The Center Moves",
+      "description": "The ancients measured Earth and mapped the sky, and placed Earth at the center. In 1543 Copernicus moved the Sun there instead.",
+      "idea": "Our place is not special",
+      "fact": "Around 240 BC, Eratosthenes measured Earth's size from the shadows of sticks in two Egyptian cities."
     },
     {
-      "id": 2, "chapter": 1,
+      "id": 2,
+      "chapter": 1,
       "when": "1609 to 1687",
-      "title": "The Telescope Changes Everything",
-      "description": "Galileo pointed a telescope at the sky and saw moons circling Jupiter. Kepler described how the planets move, and Newton's law of gravity explained why.",
-      "idea": "Gravity governs the heavens",
-      "fact": "Galileo spotted four large moons around Jupiter in 1610, proof that not everything orbits the Earth."
+      "title": "The Telescope Opens the Sky",
+      "description": "Galileo aimed a telescope upward and saw moons circling Jupiter. Kepler found how the planets move. Newton's gravity explained why.",
+      "idea": "Gravity rules the heavens",
+      "fact": "In 1610 Galileo saw four large moons around Jupiter: proof that not everything circles Earth."
     },
     {
-      "id": 3, "chapter": 1,
+      "id": 3,
+      "chapter": 1,
       "when": "The 1920s",
       "title": "Beyond the Milky Way",
-      "description": "Edwin Hubble showed that fuzzy patches such as Andromeda are separate galaxies far outside our own. Then he found that distant galaxies are rushing away, and the farther they are, the faster they go.",
-      "idea": "The universe is vast and expanding",
-      "fact": "Until the 1920s, many astronomers thought the Milky Way was the entire universe."
+      "description": "Edwin Hubble showed that Andromeda and other pale smudges are galaxies far beyond ours. Then he found distant galaxies fleeing, and the farther they are, the faster they go.",
+      "idea": "A vast, expanding universe",
+      "fact": "Until the 1920s, many astronomers believed the Milky Way was everything."
     },
     {
-      "id": 4, "chapter": 2,
+      "id": 4,
+      "chapter": 2,
       "when": "1915 to 1931",
       "title": "A Universe That Cannot Stand Still",
-      "description": "Einstein's theory of gravity suggested that space itself could expand or shrink. Georges Lemaître, a Belgian priest and physicist, proposed in 1927 that the universe is expanding, and later imagined it growing from a single hot, dense beginning.",
+      "description": "Einstein's gravity allowed space itself to stretch or shrink. In 1927 Georges Lemaître, a Belgian priest and physicist, proposed an expanding universe, and later imagined it growing from one hot, dense beginning.",
       "idea": "Space itself expands",
-      "fact": "Lemaître proposed the expanding universe before Hubble's famous 1929 observations backed it up."
+      "fact": "Lemaître proposed expansion before Hubble's 1929 observations supported it."
     },
     {
-      "id": 5, "chapter": 2,
+      "id": 5,
+      "chapter": 2,
       "when": "1948 to the 1960s",
-      "title": "Big Bang or Steady State?",
-      "description": "Some scientists argued that the universe had a beginning. Others, including Fred Hoyle, preferred a Steady State universe with no beginning and no end. The debate was settled by evidence, not opinion.",
-      "idea": "A beginning, or no beginning",
-      "fact": "The name Big Bang was coined by Fred Hoyle, one of the idea's critics, on a BBC radio program in 1949."
+      "title": "Beginning or Eternity?",
+      "description": "Some argued the universe began. Others, Fred Hoyle among them, held that it had no beginning and no end. Evidence, not opinion, settled the debate.",
+      "idea": "A beginning, or none",
+      "fact": "Fred Hoyle, a critic of the idea, coined the name Big Bang on BBC radio in 1949."
     },
     {
-      "id": 6, "chapter": 2,
+      "id": 6,
+      "chapter": 2,
       "when": "1964 to 1965",
       "title": "The Afterglow Is Found",
-      "description": "Arno Penzias and Robert Wilson picked up a faint microwave hiss coming from every direction while working with a radio antenna. It turned out to be leftover light from the early universe, which strongly favored the Big Bang.",
+      "description": "Arno Penzias and Robert Wilson heard a faint microwave hiss from every direction. It was leftover light from the young universe, strong evidence for the Big Bang.",
       "idea": "The cosmic microwave background",
-      "fact": "They first suspected pigeon droppings in the antenna. After cleaning it out, the hiss was still there."
+      "fact": "They first blamed pigeon droppings in the antenna. The hiss remained after cleaning."
     },
     {
-      "id": 7, "chapter": 2,
+      "id": 7,
+      "chapter": 2,
       "when": "The 1960s and 1970",
-      "title": "Hawking and the Beginning of Time",
-      "description": "Stephen Hawking and Roger Penrose used Einstein's equations to show that, if the universe has expanded as we observe, it must have started from a singularity: a point where our known physics breaks down.",
-      "idea": "General relativity points to a beginning",
-      "fact": "Their joint singularity theorem was published in 1970."
+      "title": "The Beginning of Time",
+      "description": "Stephen Hawking and Roger Penrose used Einstein's equations to show that an expanding universe must have begun as a singularity: a point where known physics breaks down.",
+      "idea": "Relativity points to a beginning",
+      "fact": "Their singularity theorem appeared in 1970."
     },
     {
-      "id": 8, "chapter": 2,
+      "id": 8,
+      "chapter": 2,
       "when": "13.8 billion years ago",
       "title": "The Big Bang",
-      "description": "Space, time and energy begin expanding from an unimaginably hot and dense state. This was not an explosion in space: space itself is what grows. A leading idea, inflation, says it first expanded extremely fast for a tiny fraction of a second.",
+      "description": "Space, time and energy begin to expand from an unimaginably hot, dense state. Not an explosion in space: space itself grows. One leading idea, inflation, says it first expanded at extreme speed for a tiny fraction of a second.",
       "idea": "Space, time, energy",
-      "fact": "The universe is still expanding today, and the expansion is speeding up."
+      "fact": "It is still expanding, and the expansion is speeding up."
     },
     {
-      "id": 9, "chapter": 3,
+      "id": 9,
+      "chapter": 3,
       "when": "1 second to about 20 minutes",
       "title": "The First Nuclei",
-      "description": "The universe cools enough for protons and neutrons to stick together. About three quarters of the ordinary matter becomes hydrogen nuclei and one quarter becomes helium.",
+      "description": "The universe cools. Protons and neutrons bind. About three quarters of ordinary matter becomes hydrogen nuclei, one quarter helium.",
       "idea": "Hydrogen, helium, a trace of lithium",
-      "fact": "That 3 to 1 mix of hydrogen and helium matches what we measure in the oldest gas clouds."
+      "fact": "That 3-to-1 mix matches the oldest gas clouds we measure."
     },
     {
-      "id": 10, "chapter": 3,
+      "id": 10,
+      "chapter": 3,
       "when": "380,000 to about 200 million years",
       "title": "First Atoms, Then First Stars",
-      "description": "Electrons join nuclei to form atoms and the first light flies free. After a long dark age, gravity gathers clouds of hydrogen and helium until the first stars ignite.",
+      "description": "Electrons join nuclei and the first light flies free. After a long dark age, gravity gathers hydrogen and helium until the first stars ignite.",
       "idea": "Atoms and the first stars",
-      "fact": "The first stars are thought to have been far heavier than the Sun and to have lived only a few million years."
+      "fact": "The first stars are thought to have been far heavier than the Sun, and to have lived only a few million years."
     },
     {
-      "id": 11, "chapter": 3,
+      "id": 11,
+      "chapter": 3,
       "when": "Over billions of years",
       "title": "Stars Forge the Elements",
-      "description": "Inside stars, fusion builds carbon, oxygen and iron. When massive stars explode as supernovae they scatter these elements into space. In 1957 Burbidge, Burbidge, Fowler and Hoyle laid out how it all works.",
+      "description": "Fusion inside stars builds carbon, oxygen and iron. Supernovae scatter them into space. In 1957 Burbidge, Burbidge, Fowler and Hoyle explained how.",
       "idea": "Stars are element factories",
-      "fact": "Gold is thought to form in violent events such as the collision of two neutron stars."
+      "fact": "Gold is thought to form in violent events such as two neutron stars colliding."
     },
     {
-      "id": 12, "chapter": 4,
+      "id": 12,
+      "chapter": 4,
       "when": "The 1930s to the 1970s",
       "title": "The Missing Matter",
-      "description": "Fritz Zwicky noticed that galaxies in a cluster moved too fast to be held together by the matter we can see. Decades later Vera Rubin found that stars at the edges of galaxies also orbit surprisingly fast. Something invisible must be adding gravity.",
+      "description": "Fritz Zwicky saw galaxies in a cluster moving too fast for visible matter to hold them. Decades later Vera Rubin found stars at galaxy edges orbiting too fast as well. Something unseen adds gravity.",
       "idea": "Dark matter",
-      "fact": "There seems to be about five times as much dark matter as ordinary matter, and nobody has yet identified it."
+      "fact": "There seems to be about five times more dark matter than ordinary matter. Nobody has identified it."
     },
     {
-      "id": 13, "chapter": 4,
+      "id": 13,
+      "chapter": 4,
       "when": "1998",
       "title": "The Universe Speeds Up",
-      "description": "Two teams studying distant exploding stars found that the expansion of the universe is accelerating, pushed by a mysterious dark energy. This discovery came a year after the documentary series aired.",
+      "description": "In 1998 two teams studying distant exploding stars found that the expansion is accelerating, driven by a mysterious dark energy. It came a year after the documentary series aired.",
       "idea": "Dark energy",
-      "fact": "The discovery earned the 2011 Nobel Prize in Physics. Dark energy is estimated to make up roughly two thirds of the universe's energy."
+      "fact": "The discovery earned the 2011 Nobel Prize in Physics. Dark energy is estimated to be roughly two thirds of the universe's energy."
     },
     {
-      "id": 14, "chapter": 5,
+      "id": 14,
+      "chapter": 5,
       "when": "The 1960s and 1970s",
-      "title": "Are Black Holes Real?",
-      "description": "Gravity can crush a dying massive star so tightly that not even light escapes. In 1974 Hawking showed that black holes should glow very faintly and slowly lose mass.",
+      "title": "Darkness With an Edge",
+      "description": "Gravity can crush a dying massive star so tightly that not even light escapes. In 1974 Hawking showed that black holes should glow faintly and slowly lose mass.",
       "idea": "Hawking radiation",
-      "fact": "For a black hole as heavy as the Sun, this glow is colder than the cosmic microwave background, so it is far too faint to detect."
+      "fact": "For a black hole as heavy as the Sun, the glow is colder than the cosmic microwave background: far too faint to detect."
     },
     {
-      "id": 15, "chapter": 5,
+      "id": 15,
+      "chapter": 5,
       "when": "1963 to today",
-      "title": "Quasars and Giant Black Holes",
-      "description": "In 1963 astronomers identified quasars: extremely bright objects powered by gas falling into giant black holes at the centers of distant galaxies. Our own Milky Way has one too.",
+      "title": "Engines of the Brightest Lights",
+      "description": "In 1963 astronomers identified quasars: blazing objects powered by gas falling into giant black holes in distant galaxies. The Milky Way hides one too.",
       "idea": "Supermassive black holes",
-      "fact": "The black hole at the center of the Milky Way, Sagittarius A*, weighs about four million Suns."
+      "fact": "Sagittarius A*, at the center of the Milky Way, weighs about four million Suns."
     },
     {
-      "id": 16, "chapter": 5,
+      "id": 16,
+      "chapter": 5,
       "when": "2019",
       "title": "Seeing the Unseeable",
-      "description": "The Event Horizon Telescope linked radio telescopes around the world to photograph the glowing ring around the black hole in the galaxy M87, the first direct image of a black hole's shadow.",
+      "description": "The Event Horizon Telescope linked radio telescopes across the world and photographed the glowing ring around the black hole in galaxy M87: the first direct image of a black hole's shadow.",
       "idea": "Black holes can be imaged",
-      "fact": "In 2022 the same collaboration released an image of Sagittarius A* at the heart of our own galaxy."
+      "fact": "In 2022 the same collaboration imaged Sagittarius A* in our own galaxy."
     },
     {
-      "id": 17, "chapter": 6,
+      "id": 17,
+      "chapter": 6,
       "when": "The big unfinished problem",
       "title": "Two Great Theories, One Puzzle",
-      "description": "General relativity explains the very large and quantum mechanics explains the very small. At the Big Bang and inside black holes both matter, yet the two do not fit together. Approaches such as string theory try to unite them.",
-      "idea": "A theory of quantum gravity",
-      "fact": "Nobody has yet shown which approach, if any, is correct."
+      "description": "General relativity rules the very large. Quantum mechanics rules the very small. At the Big Bang and inside black holes both matter, yet they will not fit together. Approaches such as string theory try to join them.",
+      "idea": "Quantum gravity",
+      "fact": "Nobody has shown which approach, if any, is right."
     },
     {
-      "id": 18, "chapter": 6,
+      "id": 18,
+      "chapter": 6,
       "when": "1983",
       "title": "Was There a Before?",
-      "description": "Hawking and James Hartle proposed that near the beginning, time may behave like another direction of space, so the universe might have no sharp edge in time. It is an idea, not a proven fact.",
+      "description": "Hawking and James Hartle proposed that near the beginning, time may behave like another direction of space, leaving the universe with no sharp edge in time. An idea, not a proven fact.",
       "idea": "The no-boundary proposal",
       "fact": "Hawking compared asking what came before the Big Bang to asking what lies north of the North Pole."
     },
     {
-      "id": 19, "chapter": 6,
+      "id": 19,
+      "chapter": 6,
       "when": "Today",
       "title": "You Are Made of Stardust",
-      "description": "The hydrogen in your body dates back to the Big Bang. Most of your carbon, oxygen and iron was made inside stars that died long before the Sun was born.",
+      "description": "The hydrogen in your body dates from the Big Bang. Most of your carbon, oxygen and iron was forged in stars that died before the Sun was born.",
       "idea": "You",
-      "fact": "Almost every atom in your body is older than the Earth itself."
+      "fact": "Almost every atom in your body is older than Earth."
     },
     {
-      "id": 20, "chapter": 7,
+      "id": 20,
+      "chapter": 7,
       "when": "2013",
       "title": "A Sharper Baby Picture",
-      "description": "The European Space Agency's Planck satellite, with NASA's help, mapped the oldest light in the universe in more detail than ever before. The map puts the age of the universe at about 13.8 billion years, and shows a little less dark energy and a little more matter than earlier estimates.",
+      "description": "ESA's Planck satellite, with NASA's help, mapped the oldest light in more detail than ever. It puts the universe's age near 13.8 billion years, with slightly less dark energy and more matter than earlier estimates.",
       "idea": "Precision cosmology",
-      "fact": "Planck's numbers: roughly 68 percent dark energy, 27 percent dark matter and only about 5 percent ordinary matter.",
+      "fact": "Planck's numbers: about 68 percent dark energy, 27 percent dark matter, only about 5 percent ordinary matter.",
       "sources": [
-        { "name": "NASA JPL: Planck Mission Brings Universe Into Sharp Focus", "url": "https://www.jpl.nasa.gov/news/planck-mission-brings-universe-into-sharp-focus/" }
+        {
+          "name": "NASA JPL: Planck Mission Brings Universe Into Sharp Focus",
+          "url": "https://www.jpl.nasa.gov/news/planck-mission-brings-universe-into-sharp-focus/"
+        }
       ]
     },
     {
-      "id": 21, "chapter": 7,
+      "id": 21,
+      "chapter": 7,
       "when": "2015 to 2016",
       "title": "Hearing Ripples in Spacetime",
-      "description": "On 14 September 2015 the LIGO detectors in the United States felt gravitational waves, ripples in spacetime, from two black holes that merged about 1.3 billion years earlier. The announcement in February 2016 confirmed a prediction of Einstein's general relativity and opened a new way to explore the universe beyond light.",
+      "description": "On 14 September 2015 LIGO's detectors in the United States felt gravitational waves, ripples in spacetime, from two black holes that merged about 1.3 billion years earlier. The February 2016 announcement confirmed a prediction of Einstein and opened a new way to explore beyond light.",
       "idea": "Gravitational-wave astronomy",
-      "fact": "Einstein published general relativity in 1915, so the first detection came about a century later.",
+      "fact": "Einstein published general relativity in 1915. The first detection came about a century later.",
       "sources": [
-        { "name": "LIGO Caltech: Gravitational waves detected", "url": "https://www.ligo.caltech.edu/detection" },
-        { "name": "NASA JPL: Gravitational Waves Detected 100 Years After Einstein's Prediction", "url": "https://www.jpl.nasa.gov/news/gravitational-waves-detected-100-years-after-einsteins-prediction/" }
+        {
+          "name": "LIGO Caltech: Gravitational waves detected",
+          "url": "https://www.ligo.caltech.edu/detection"
+        },
+        {
+          "name": "NASA JPL: Gravitational Waves Detected 100 Years After Einstein's Prediction",
+          "url": "https://www.jpl.nasa.gov/news/gravitational-waves-detected-100-years-after-einsteins-prediction/"
+        }
       ]
     },
     {
-      "id": 22, "chapter": 7,
+      "id": 22,
+      "chapter": 7,
       "when": "2025 to 2026",
       "title": "Galaxies That Came Too Early",
-      "description": "NASA's James Webb Space Telescope confirmed the galaxy MoM-z14 as it looked only 280 million years after the Big Bang, the most distant galaxy confirmed by Webb as of early 2026. It is brighter, more compact and richer in heavy elements than astronomers expected, so early galaxies seem to have grown faster than the old models predicted.",
-      "idea": "The cosmic dawn is full of surprises",
-      "fact": "Researchers say Webb has found about 100 times more bright early galaxies than theories predicted before its launch.",
+      "description": "NASA's James Webb Space Telescope confirmed galaxy MoM-z14 as it appeared 280 million years after the Big Bang, the most distant galaxy Webb had confirmed as of early 2026. Brighter, more compact and richer in heavy elements than expected: early galaxies seem to have grown faster than old models predicted.",
+      "idea": "A cosmic dawn full of surprises",
+      "fact": "Researchers say Webb has found about 100 times more bright early galaxies than theories predicted before launch.",
       "sources": [
-        { "name": "NASA: Webb Pushes Boundaries of Observable Universe Closer to Big Bang", "url": "https://science.nasa.gov/missions/webb/nasa-webb-pushes-boundaries-of-observable-universe-closer-to-big-bang/" },
-        { "name": "ESA: Webb gazes further back in time", "url": "https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_gazes_further_back_in_time" }
+        {
+          "name": "NASA: Webb Pushes Boundaries of Observable Universe Closer to Big Bang",
+          "url": "https://science.nasa.gov/missions/webb/nasa-webb-pushes-boundaries-of-observable-universe-closer-to-big-bang/"
+        },
+        {
+          "name": "ESA: Webb gazes further back in time",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_gazes_further_back_in_time"
+        }
       ]
     },
     {
-      "id": 23, "chapter": 7,
+      "id": 23,
+      "chapter": 7,
       "when": "2025",
       "title": "Is Dark Energy Fading?",
-      "description": "The Dark Energy Spectroscopic Instrument (DESI) built the largest 3D map of the universe so far, using nearly 15 million galaxies and quasars from its first three years. Combined with other data, it hints that dark energy may be weakening over time, which would mean the standard model of cosmology needs an update.",
+      "description": "The Dark Energy Spectroscopic Instrument (DESI) built the largest 3D map of the universe so far, from nearly 15 million galaxies and quasars in its first three years. With other data, it hints that dark energy may weaken over time, which would force an update to the standard model of cosmology.",
       "idea": "Dark energy may evolve",
-      "fact": "The evidence has not reached the 5-sigma level that physicists use to call something a discovery, so the question is still open.",
+      "fact": "The evidence has not reached the 5-sigma level physicists need to call it a discovery. The question stays open.",
       "sources": [
-        { "name": "Berkeley Lab: New DESI results strengthen hints that dark energy may evolve", "url": "https://newscenter.lbl.gov/2025/03/19/new-desi-results-strengthen-hints-that-dark-energy-may-evolve/" }
+        {
+          "name": "Berkeley Lab: New DESI results strengthen hints that dark energy may evolve",
+          "url": "https://newscenter.lbl.gov/2025/03/19/new-desi-results-strengthen-hints-that-dark-energy-may-evolve/"
+        }
       ]
     },
     {
-      "id": 24, "chapter": 7,
+      "id": 24,
+      "chapter": 7,
       "when": "2026",
       "title": "Two Rulers, Two Answers",
-      "description": "Nearby stars and galaxies say the universe is expanding at about 73 kilometers per second for every megaparsec of distance. The glow left over from the Big Bang predicts a slower rate, around 67 to 68. This disagreement, the Hubble tension, has survived many independent checks, and some scientists think it may point to new physics.",
+      "description": "Nearby stars and galaxies say the universe expands at about 73 kilometers per second for every megaparsec. The glow left by the Big Bang predicts a slower rate, around 67 to 68. This gap, the Hubble tension, has survived many independent checks. Some scientists suspect new physics.",
       "idea": "The Hubble tension",
-      "fact": "A 2026 international study measured the local rate to a precision of just over 1 percent, and the gap with the early-universe value remains.",
+      "fact": "A 2026 international study measured the local rate to just over 1 percent precision. The gap with the early-universe value remains.",
       "sources": [
-        { "name": "ICC UB: A global collaboration reaches 1% precision on the local expansion rate", "url": "https://icc.ub.edu/news/a-global-collaboration-reaches-1-precision-local-expansion-rate-universe" },
-        { "name": "EarthSky / NOIRLab: Universe's expansion rate, something doesn't add up", "url": "https://earthsky.org/space/local-universes-expansion-rate-clear-but-questions/" }
+        {
+          "name": "ICC UB: A global collaboration reaches 1% precision on the local expansion rate",
+          "url": "https://icc.ub.edu/news/a-global-collaboration-reaches-1-precision-local-expansion-rate-universe"
+        },
+        {
+          "name": "EarthSky / NOIRLab: Universe's expansion rate, something doesn't add up",
+          "url": "https://earthsky.org/space/local-universes-expansion-rate-clear-but-questions/"
+        }
       ]
     }
   ]
