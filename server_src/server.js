@@ -65,6 +65,8 @@ app.use('/api/posts', require('./routes/posts'));
 
 app.use('/api/favorites', require('./routes/favorites'));
 
+app.use('/api/nasa', require('./routes/nasa'));
+
 app.use('/api/music', createCollectionRouter({
     file: 'music.json',
     label: 'Track',
