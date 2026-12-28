@@ -4,6 +4,7 @@ const path = require('path');
 const app = express();
 const PORT = 3000;
 
+app.use('/api/posts', express.json({limit: '8mb'}));
 app.use(express.json());
 
 app.use((req,res,next)=>{
@@ -23,35 +24,35 @@ app.use('/api/glossary', require('./routes/glossary'));
 const createCollectionRouter = require('./routes/collection');
 
 app.use('/api/gallery', createCollectionRouter({
-  file: 'gallery.json',
-  label: 'Photo',
-  listFields: ['id', 'title', 'subject', 'thumbnail'],
-  searchFields: ['title', 'caption', 'subject'],
-  filterFields: ['subject']
+    ile: 'gallery.json',
+    label: 'Photo',
+    listFields: ['id', 'title', 'subject', 'thumbnail'],
+    searchFields: ['title', 'caption', 'subject'],
+    filterFields: ['subject']
 }));
 
 app.use('/api/instruments', createCollectionRouter({
-  file: 'instruments.json',
-  label: 'Instrument',
-  listFields: ['id', 'name', 'type', 'thumbnail'],
-  searchFields: ['name', 'description', 'agency'],
-  filterFields: ['type']
+    file: 'instruments.json',
+    label: 'Instrument',
+    listFields: ['id', 'name', 'type', 'thumbnail'],
+    searchFields: ['name', 'description', 'agency'],
+    ilterFields: ['type']
 }));
 
 app.use('/api/missions', createCollectionRouter({
-  file: 'missions.json',
-  label: 'Mission',
-  listFields: ['id', 'name', 'agency', 'target', 'status', 'thumbnail'],
-  searchFields: ['name', 'summary', 'target', 'agency'],
-  filterFields: ['status', 'target']
+    file: 'missions.json',
+    label: 'Mission',
+    listFields: ['id', 'name', 'agency', 'target', 'status', 'thumbnail'],
+    searchFields: ['name', 'summary', 'target', 'agency'],
+    filterFields: ['status', 'target']
 }));
 
 app.use('/api/media', createCollectionRouter({
-  file: 'media.json',
-  label: 'Title',
-  listFields: ['id', 'title', 'type', 'year', 'poster'],
-  searchFields: ['title', 'summary'],
-  filterFields: ['type']
+    file: 'media.json',
+    label: 'Title',
+    listFields: ['id', 'title', 'type', 'year', 'poster'],
+    searchFields: ['title', 'summary'],
+    filterFields: ['type']
 }));
 
 app.use('/api/search', require('./routes/search'));
@@ -60,12 +61,14 @@ app.use('/api/hero', require('./routes/hero'));
 
 app.use('/api/auth', require('./routes/auth'));
 
+app.use('/api/posts', require('./routes/posts'));
+
 app.use('/api/music', createCollectionRouter({
-  file: 'music.json',
-  label: 'Track',
-  listFields: ['id', 'title', 'artist', 'audio_url'],
-  searchFields: ['title', 'artist'],
-  filterFields: []
+    file: 'music.json',
+    label: 'Track',
+    listFields: ['id', 'title', 'artist', 'audio_url'],
+    searchFields: ['title', 'artist'],
+    filterFields: []
 }));
 
 app.use(express.static(path.join(__dirname, 'public')));
@@ -77,9 +80,10 @@ app.use((req,res)=>{
 app.use((err, req, res, next) => {
     const status = err.status || err.statusCode || 500;
     if (status >= 500) console.error(err);
-        res.status(status).json({
-        error: status >= 500 ? 'Internal Server Error' : 'Bad request',
-        code: status
+    const messages = {400: 'Bad request', 404: 'Not found', 413: 'Payload too large'};
+    res.status(status).json({
+    error: status >= 500 ? 'Internal Server Error' : (messages[status] || 'Bad request'),
+    code: status
     });
 });
 

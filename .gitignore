@@ -6,3 +6,6 @@ dist/
 server_src/data/users.json
 server_src/data/sessions.json
 server_src/data/*.tmp
+server_src/data/posts.json
+server_src/data/favorites.json
+server_src/uploads/
