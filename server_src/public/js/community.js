@@ -23,6 +23,11 @@
     return e;
   }
 
+  const BUST = Date.now();
+  function fresh(url) {
+    return url + (url.includes("?") ? "&" : "?") + "v=" + BUST;
+  }
+
   async function api(path, opts = {}) {
     const headers = { ...(window.Auth ? window.Auth.headers() : {}) };
     if (opts.body) headers["Content-Type"] = "application/json";
@@ -30,6 +35,7 @@
       method: opts.method || "GET",
       headers,
       body: opts.body,
+      cache: "no-store",
     });
     let data = null;
     try {
@@ -161,7 +167,7 @@
 
     const wrap = el("div", "cm-img-wrap");
     const img = new Image();
-    img.src = p.image_url;
+    img.src = fresh(p.image_url);
     img.alt = p.caption ? p.caption.slice(0, 80) : "Post by " + p.username;
     img.loading = "lazy";
     wrap.append(img);
@@ -242,7 +248,7 @@
     const row = el("div", "cm-fav");
     if (f.image_url) {
       const img = new Image();
-      img.src = f.image_url;
+      img.src = fresh(f.image_url);
       img.alt = "";
       row.append(img);
     } else {
