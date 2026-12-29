@@ -44,7 +44,6 @@
     "Event Horizon Telescope": "black hole Event Horizon Telescope",
   };
   const imageCache = {};
-
   let busyCount = 0;
   const waiting = [];
   function limited(job) {
@@ -129,9 +128,9 @@
     img.src = found.url;
   }
 
-  function makePicture(name) {
+  function makePicture(name, query) {
     const pic = el("div", "card-pic");
-    pic.dataset.query = IMAGE_QUERY[name] || name;
+    pic.dataset.query = query || IMAGE_QUERY[name] || name;
     pic.dataset.alt = name;
     pic.append(el("span", "pic-initial", name[0].toUpperCase()));
     if (seen) seen.observe(pic);
@@ -139,7 +138,37 @@
     return pic;
   }
 
-  // ---------- Thuật ngữ A-Z ----------
+  function makeHeart(type, id, name) {
+    const b = el("button", "card-heart");
+    b.type = "button";
+    const paint = () => {
+      const on = window.Favs ? window.Favs.has(type, id) : false;
+      b.textContent = on ? "♥" : "♡";
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute(
+        "aria-label",
+        (on ? "Remove from favorites: " : "Add to favorites: ") + name,
+      );
+      b.title = on ? "Remove from favorites" : "Add to favorites";
+    };
+    paint();
+    b.addEventListener("click", async () => {
+      if (!window.Favs) return;
+      b.disabled = true;
+      try {
+        await window.Favs.toggle(type, id);
+      } finally {
+        b.disabled = false;
+      }
+    });
+    const onChange = () => {
+      if (b.isConnected) paint();
+      else window.removeEventListener("favs:change", onChange);
+    };
+    window.addEventListener("favs:change", onChange);
+    return b;
+  }
+
   function renderGlossary(terms) {
     const wrap = el("div");
     const letters = [...new Set(terms.map((t) => t.term[0].toUpperCase()))];
@@ -207,6 +236,7 @@
   function renderMissions(items) {
     return renderCards(items, {
       filterBy: "status",
+      favType: "missions",
       kind: "Mission",
       badge: (m) => m.status,
       isLive: (m) => m.status === "Ongoing",
@@ -219,6 +249,7 @@
   function renderInstruments(items) {
     return renderCards(items, {
       filterBy: "type",
+      favType: "instruments",
       kind: "Instrument",
       badge: (i) => i.type,
       isLive: () => false,
@@ -226,6 +257,19 @@
       meta: (i) =>
         [i.agency, "since " + i.launched].filter(Boolean).join(" · "),
       text: (i) => i.description,
+    });
+  }
+
+  function renderFilms(items) {
+    return renderCards(items, {
+      filterBy: "type",
+      favType: "films",
+      badge: (f) => f.type,
+      isLive: () => false,
+      title: (f) => f.title,
+      meta: (f) => [f.director, f.year, f.topic].filter(Boolean).join(" · "),
+      text: (f) => f.summary,
+      note: (f) => f.science_note,
     });
   }
 
@@ -262,15 +306,49 @@
             "card-badge" + (cfg.isLive(x) ? " live" : ""),
             cfg.badge(x),
           );
+          const text = el("p", "card-text", cfg.text(x));
           info.append(
-            badge,
             el("h3", null, cfg.title(x)),
             el("p", "card-meta", cfg.meta(x)),
-            el("p", "card-text", cfg.text(x)),
+            text,
           );
-          card.append(makePicture(cfg.title(x)), info);
+
+          const noteText = cfg.note ? cfg.note(x) : "";
+          if (noteText) {
+            const note = el("p", "card-note");
+            note.append(
+              el("strong", null, "The science: "),
+              document.createTextNode(noteText),
+            );
+            info.append(note);
+          }
+
+          const more = el("button", "card-more", "Read more");
+          more.type = "button";
+          more.setAttribute("aria-expanded", "false");
+          more.addEventListener("click", () => {
+            const open = card.classList.toggle("open");
+            more.setAttribute("aria-expanded", String(open));
+            more.textContent = open ? "Show less" : "Read more";
+          });
+          info.append(more);
+          card._more = { btn: more, text, hasNote: Boolean(noteText) };
+
+          card.append(
+            makePicture(cfg.title(x), x.image_query),
+            badge,
+            makeHeart(cfg.favType, x.id, cfg.title(x)),
+            info,
+          );
           grid.append(card);
         });
+      requestAnimationFrame(() => {
+        [...grid.children].forEach((c) => {
+          const m = c._more;
+          if (m && !m.hasNote && m.text.scrollHeight <= m.text.clientHeight + 1)
+            m.btn.hidden = true;
+        });
+      });
     }
 
     if (values.length > 1) values.forEach((v) => make(v, v));
@@ -292,6 +370,10 @@
     instruments: {
       load: () => loadCollection("/api/instruments"),
       render: renderInstruments,
+    },
+    films: {
+      load: () => loadCollection("/api/films"),
+      render: renderFilms,
     },
   };
 

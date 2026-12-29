@@ -1,0 +1,32 @@
+#hero {
+  isolation: isolate;
+}
+
+#hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: -6%;
+  width: min(62%, 52rem);
+  aspect-ratio: 16 / 9;
+  transform: translateY(-50%);
+  background: url("/img/blackhole.jpg") center / cover no-repeat;
+  opacity: 0.4;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    ellipse at 40% 50%,
+    #000 25%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(ellipse at 40% 50%, #000 25%, transparent 72%);
+}
+
+@media (max-width: 700px) {
+  #hero::before {
+    width: 120%;
+    left: -20%;
+    opacity: 0.3;
+  }
+}

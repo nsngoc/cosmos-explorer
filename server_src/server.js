@@ -56,6 +56,17 @@ app.use(
 );
 
 app.use(
+  "/api/films",
+  createCollectionRouter({
+    file: "films.json",
+    label: "Film",
+    listFields: ["id", "title", "year", "type", "thumbnail"],
+    searchFields: ["title", "summary", "director", "topic"],
+    filterFields: ["type"],
+  }),
+);
+
+app.use(
   "/api/galaxies",
   createCollectionRouter({
     file: "galaxies.json",

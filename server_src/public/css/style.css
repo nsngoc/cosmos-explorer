@@ -1,446 +1,452 @@
 :root {
-    --nen: #030409;
-    --nen-2: #0c0e18;
-    --nen-3: #171a2a;
-    --chu: #f2f3fa;
-    --chu-phu: #a0a5bd;
-    --xam: #6b7089;
-    --vien: rgba(160, 165, 189, 0.18);
+  --nen: #030409;
+  --nen-2: #0c0e18;
+  --nen-3: #171a2a;
+  --chu: #f2f3fa;
+  --chu-phu: #a0a5bd;
+  --xam: #6b7089;
+  --vien: rgba(160, 165, 189, 0.18);
 
-    --nhan: #6a4cff;
-    --nhan-dam: #5a3df0;
-    --nhan-sang: #b3a2ff;
-    --xanh: #4aa8ff;
-    --hong: #ff72b6;
-    --huyen-1: #0d0524;
-    --huyen-2: #2b1670;
-    --suong: #a9a4c4;
+  --nhan: #6a4cff;
+  --nhan-dam: #5a3df0;
+  --nhan-sang: #b3a2ff;
+  --xanh: #4aa8ff;
+  --hong: #ff72b6;
+  --huyen-1: #0d0524;
+  --huyen-2: #2b1670;
+  --suong: #a9a4c4;
 }
 
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    background: var(--nen);
-    color: var(--chu);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  background: var(--nen);
+  color: var(--chu);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
 }
 
 #hero {
-    position: relative;
-    overflow: hidden;
-    min-height: 50vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 2rem clamp(3.5rem, 8vw, 5rem) 3rem;
-    background-image:
-        linear-gradient(180deg,
-            rgba(13, 5, 36, 0.92) 0%,
-            rgba(43, 22, 112, 0.72) 55%,
-            rgba(169, 164, 196, 0.85) 100%),
-        url("/images/hero/nebula-violet.jpg");
-    background-size: cover;
-    background-position: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem clamp(3.5rem, 8vw, 5rem) 3rem;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(13, 5, 36, 0.92) 0%,
+      rgba(43, 22, 112, 0.72) 55%,
+      rgba(169, 164, 196, 0.85) 100%
+    ),
+    url("/images/hero/nebula-violet.jpg");
+  background-size: cover;
+  background-position: center;
 }
 
 #hero h1 {
-    margin: 0 0 1.5rem;
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    color: var(--nhan-sang);
+  margin: 0 0 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--nhan-sang);
 }
 
 #hero-question {
-    margin: 0;
-    max-width: 24ch;
-    font-family: "Bookman Old Style", Georgia, serif;
-    font-size: clamp(1.5rem, 3.6vw, 2.6rem);
-    line-height: 1.15;
-    font-style: italic;
-    font-weight: 700;
+  margin: 0;
+  max-width: 24ch;
+  font-family: "Bookman Old Style", Georgia, serif;
+  font-size: clamp(1.5rem, 3.6vw, 2.6rem);
+  line-height: 1.15;
+  font-style: italic;
+  font-weight: 700;
 }
 
 #hero-credit {
-    position: absolute;
-    left: 1rem;
-    right: 1rem;
-    bottom: 0.8rem;
-    margin: 0;
-    font-size: 0.75rem;
-    color: var(--nen);
-    opacity: 0.75;
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.8rem;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--nen);
+  opacity: 0.75;
 }
 
 /* ---------- Nút ---------- */
 button {
-    font: inherit;
-    cursor: pointer;
-    border: 0;
-    border-radius: 999px;
-    padding: 0.8rem 1.8rem;
-    background: var(--nhan);
-    color: #fff;
-    transition: background 0.2s;
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.8rem 1.8rem;
+  background: var(--nhan);
+  color: #fff;
+  transition: background 0.2s;
 }
 
 button:hover:not(:disabled) {
-    background: var(--nhan-dam);
+  background: var(--nhan-dam);
 }
 
 button:focus-visible {
-    outline: 2px solid var(--nhan-sang);
-    outline-offset: 3px;
+  outline: 2px solid var(--nhan-sang);
+  outline-offset: 3px;
 }
 
 button:disabled {
-    background: var(--nen-3);
-    color: var(--chu-phu);
-    cursor: default;
+  background: var(--nen-3);
+  color: var(--chu-phu);
+  cursor: default;
 }
 
 [hidden] {
-    display: none !important;
+  display: none !important;
 }
 
 #hero-intro {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 #step-card {
-    width: 100%;
-    max-width: 62rem;
-    display: grid;
-    grid-template-columns: 1fr 1.25fr;
-    gap: 3rem;
-    align-items: center;
-    text-align: left;
-    margin: 1.6rem 0 1rem;
+  width: 100%;
+  max-width: 62rem;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 3rem;
+  align-items: center;
+  text-align: left;
+  margin: 1.6rem 0 1rem;
 }
 
 #step-chapter {
-    margin: 0 0 0.3rem;
-    font-size: 0.75rem;
-    color: var(--chu-phu);
+  margin: 0 0 0.3rem;
+  font-size: 0.75rem;
+  color: var(--chu-phu);
 }
 
 #step-when {
-    margin: 0 0 0.6rem;
-    font-size: 0.8rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--nhan-sang);
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--nhan-sang);
 }
 
 #step-title {
-    margin: 0;
-    font-size: clamp(1.6rem, 3vw, 2.4rem);
-    line-height: 1.15;
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.15;
 }
 
 #step-idea {
-    margin: 1.2rem 0 0;
-    padding-left: 0.9rem;
-    border-left: 3px solid var(--nhan);
-    font-size: 1rem;
-    font-style: italic;
+  margin: 1.2rem 0 0;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--nhan);
+  font-size: 1rem;
+  font-style: italic;
 }
 
 #step-desc {
-    margin: 0;
-    font-size: 1.02rem;
-    line-height: 1.7;
-    text-align: justify;
-    hyphens: auto;
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  text-align: justify;
+  hyphens: auto;
 }
 
 #step-fact {
-    margin: 1.2rem 0 0;
-    padding-top: 1rem;
-    border-top: 1px solid var(--vien);
-    font-size: 0.88rem;
-    line-height: 1.6;
-    color: var(--chu);
-    opacity: 0.8;
-    text-align: justify;
-    hyphens: auto;
+  margin: 1.2rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--vien);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--chu);
+  opacity: 0.8;
+  text-align: justify;
+  hyphens: auto;
 }
 
 #step-sources {
-    margin: 0.9rem 0 0;
-    font-size: 0.8rem;
-    line-height: 1.5;
-    color: var(--chu-phu);
+  margin: 0.9rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--chu-phu);
 }
 
 #step-sources a {
-    color: var(--nhan-sang);
+  color: var(--nhan-sang);
 }
 
 .step-foot {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 #step-count {
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--chu-phu);
-    white-space: nowrap;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--chu-phu);
+  white-space: nowrap;
 }
 
 #step-track {
-    flex: 1;
-    height: 3px;
-    border-radius: 3px;
-    background: var(--vien);
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--vien);
 }
 
 #step-bar {
-    height: 100%;
-    border-radius: 3px;
-    background: var(--nhan-sang);
-    transition: width 0.6s ease;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--nhan-sang);
+  transition: width 0.6s ease;
 }
 
 /* Màn hình hẹp: xếp một cột */
 @media (max-width: 800px) {
-    #step-card {
-        grid-template-columns: 1fr;
-        gap: 1.2rem;
-    }
+  #step-card {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
 }
 
 #hero-credit {
-    z-index: 1;
+  z-index: 1;
 }
 
 .arrow {
-    position: absolute;
-    z-index: 2;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 2.6rem;
-    height: 2.6rem;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 #hero-next {
-    right: 1rem;
+  right: 1rem;
 }
 
 #hero-prev {
-    left: 1rem;
+  left: 1rem;
 }
 
 @keyframes slide-from-right {
-    from {
-        opacity: 0;
-        transform: translateX(60px);
-    }
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
 
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @keyframes slide-from-left {
-    from {
-        opacity: 0;
-        transform: translateX(-60px);
-    }
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
 
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @keyframes leave-to-left {
-    from {
-        opacity: 1;
-        transform: translateX(0);
-    }
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
 
-    to {
-        opacity: 0;
-        transform: translateX(-40px);
-    }
+  to {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
 }
 
 @keyframes leave-to-right {
-    from {
-        opacity: 1;
-        transform: translateX(0);
-    }
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
 
-    to {
-        opacity: 0;
-        transform: translateX(40px);
-    }
+  to {
+    opacity: 0;
+    transform: translateX(40px);
+  }
 }
 
 .from-right {
-    animation: slide-from-right 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation: slide-from-right 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .from-left {
-    animation: slide-from-left 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation: slide-from-left 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .leave-left {
-    animation: leave-to-left 0.3s ease-in forwards;
+  animation: leave-to-left 0.3s ease-in forwards;
 }
 
 .leave-right {
-    animation: leave-to-right 0.3s ease-in forwards;
+  animation: leave-to-right 0.3s ease-in forwards;
 }
 
 /* ---------- Sao chổi ---------- */
 .comet {
-    position: absolute;
-    z-index: 0;
-    top: var(--top);
-    left: -200px;
-    width: 160px;
-    height: 2px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, transparent, var(--nhan-sang) 60%, #fff);
-    opacity: 0;
-    pointer-events: none;
-    animation: comet-fly var(--dur) linear var(--delay) infinite;
+  position: absolute;
+  z-index: 0;
+  top: var(--top);
+  left: -200px;
+  width: 160px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--nhan-sang) 60%, #fff);
+  opacity: 0;
+  pointer-events: none;
+  animation: comet-fly var(--dur) linear var(--delay) infinite;
 }
 
 .comet::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    top: 50%;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #fff;
-    transform: translate(50%, -50%);
-    box-shadow: 0 0 10px 3px var(--nhan-sang);
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(50%, -50%);
+  box-shadow: 0 0 10px 3px var(--nhan-sang);
 }
 
 .comet.small {
-    width: 100px;
-    height: 1.5px;
+  width: 100px;
+  height: 1.5px;
 }
 
 @keyframes comet-fly {
-    0% {
-        opacity: 0;
-        transform: rotate(var(--angle)) translateX(0);
-    }
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(0);
+  }
 
-    4% {
-        opacity: 1;
-    }
+  4% {
+    opacity: 1;
+  }
 
-    30% {
-        opacity: 1;
-    }
+  30% {
+    opacity: 1;
+  }
 
-    35% {
-        opacity: 0;
-        transform: rotate(var(--angle)) translateX(115vw);
-    }
+  35% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(115vw);
+  }
 
-    100% {
-        opacity: 0;
-        transform: rotate(var(--angle)) translateX(115vw);
-    }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(115vw);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .comet {
-        display: none;
-    }
+  .comet {
+    display: none;
+  }
 
-    .from-right,
-    .from-left {
-        animation: none;
-    }
+  .from-right,
+  .from-left {
+    animation: none;
+  }
 
-    .leave-left,
-    .leave-right {
-        animation: none;
-    }
+  .leave-left,
+  .leave-right {
+    animation: none;
+  }
 }
 
-/* ---------- Nút nhạc ---------- */
 #music {
-    position: absolute;
-    z-index: 2;
-    top: 1rem;
-    right: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
+  position: absolute;
+  z-index: 2;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 #music-label {
-    max-width: 14rem;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-size: 0.75rem;
-    color: var(--chu-phu);
+  max-width: 14rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.75rem;
+  color: var(--chu-phu);
 }
 
 #music-btn {
-    width: 2.2rem;
-    height: 2.2rem;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(12, 14, 24, 0.6);
-    border: 1px solid var(--vien);
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(12, 14, 24, 0.6);
+  border: 1px solid var(--vien);
 }
 
 #music-btn.playing {
-    background: var(--nhan);
-    border-color: var(--nhan-sang);
+  background: var(--nhan);
+  border-color: var(--nhan-sang);
 }
 
 #music-btn .ic-on {
-    display: none;
+  display: none;
 }
 
 #music-btn.playing .ic-on {
-    display: block;
+  display: block;
 }
 
 #music-btn.playing .ic-off {
-    display: none;
+  display: none;
 }
 
 #music-volume {
-    width: 6rem;
-    accent-color: var(--nhan-sang);
-    cursor: pointer;
+  width: 6rem;
+  accent-color: var(--nhan-sang);
+  cursor: pointer;
 }
 
 @media (max-width: 600px) {
-    #music-label {
-        display: none;
-    }
+  #music-label {
+    display: none;
+  }
 }

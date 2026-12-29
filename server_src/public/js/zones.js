@@ -1,6 +1,5 @@
 (() => {
   const tabs = [...document.querySelectorAll(".zone-tab[data-zone]")];
-  const community = document.getElementById("tab-community");
   const toast = document.getElementById("zone-toast");
   if (tabs.length === 0) return;
 
@@ -8,8 +7,11 @@
     "(prefers-reduced-motion: reduce)",
   ).matches;
   let current = null;
+  const LABEL = { explore: "wander", learn: "archive" };
+  const ZONE = { wander: "explore", archive: "learn" };
 
   function show(name) {
+    name = ZONE[name] || name;
     if (!tabs.some((t) => t.dataset.zone === name)) name = "explore";
     if (name === current) return;
     current = name;
@@ -22,7 +24,7 @@
     });
 
     window.dispatchEvent(new Event("resize"));
-    history.replaceState(null, "", "#" + name);
+    history.replaceState(null, "", "#" + (LABEL[name] || name));
   }
 
   tabs.forEach((t) =>
@@ -45,13 +47,6 @@
     toast.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
-  }
-
-  if (community) {
-    community.addEventListener("click", () => {
-      if (typeof window.openCommunity === "function") window.openCommunity();
-      else say("Community is coming in the next step.");
-    });
   }
 
   const bar = document.getElementById("zone-tabs");

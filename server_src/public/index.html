@@ -11,9 +11,14 @@
     <link rel="stylesheet" href="/css/polish.css" />
     <link rel="stylesheet" href="/css/zones.css" />
     <link rel="stylesheet" href="/css/learn.css" />
+    <link rel="stylesheet" href="/css/hearts.css" />
     <link rel="stylesheet" href="/css/astronaut.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+    <link rel="stylesheet" href="/css/community.css" />
     <link rel="stylesheet" href="/css/dream.css" />
     <link rel="stylesheet" href="/css/hero-auto.css" />
+    <link rel="stylesheet" href="/css/banner-art.css" />
+    <link rel="stylesheet" href="/css/type.css" />
   </head>
 
   <body>
@@ -140,7 +145,7 @@
           data-zone="explore"
           aria-selected="true"
         >
-          Explore
+          Wander
         </button>
         <button
           class="zone-tab"
@@ -149,17 +154,9 @@
           data-zone="learn"
           aria-selected="false"
         >
-          Learn
+          Archive
         </button>
       </div>
-      <button
-        class="zone-tab action"
-        id="tab-community"
-        type="button"
-        aria-haspopup="dialog"
-      >
-        Community
-      </button>
     </nav>
 
     <div id="zone-explore" class="zone">
@@ -212,7 +209,17 @@
                 </figure>
                 <div>
                   <p id="uni-type"></p>
-                  <h3 id="uni-name"></h3>
+                  <div class="name-row">
+                    <h3 id="uni-name"></h3>
+                    <button
+                      type="button"
+                      id="uni-heart"
+                      class="detail-heart"
+                      hidden
+                    >
+                      ♡
+                    </button>
+                  </div>
                 </div>
                 <p id="uni-desc"></p>
                 <dl id="uni-stats"></dl>
@@ -229,21 +236,31 @@
             <div id="solar-stage">
               <canvas
                 id="solar-canvas"
-                aria-label="Map of the solar system. Click a world."
+                aria-label="Map of the solar system. Click a planet."
               ></canvas>
             </div>
             <p class="swipe-hint">Swipe sideways to travel outward</p>
 
             <article id="planet-caption" aria-live="polite">
               <div id="planet-intro">
-                <p class="eyebrow">Eight worlds, one star</p>
-                <p class="intro-text">Choose a world, and read its story.</p>
+                <p class="eyebrow">Eight planets, one star</p>
+                <p class="intro-text">Choose a planet, and read its story.</p>
               </div>
               <div id="planet-detail" hidden>
                 <img id="planet-img" alt="" width="150" height="150" />
                 <div>
                   <p id="planet-type"></p>
-                  <h3 id="planet-name"></h3>
+                  <div class="name-row">
+                    <h3 id="planet-name"></h3>
+                    <button
+                      type="button"
+                      id="planet-heart"
+                      class="detail-heart"
+                      hidden
+                    >
+                      ♡
+                    </button>
+                  </div>
                   <p id="planet-desc"></p>
                 </div>
                 <dl id="planet-stats"></dl>
@@ -268,11 +285,11 @@
     </div>
     <div id="zone-learn" class="zone" hidden>
       <header class="solar-head">
-        <p class="eyebrow">Learn</p>
+        <p class="eyebrow">Archive</p>
         <h2 id="learn-title">The Language of Space</h2>
       </header>
 
-      <div id="learn-tabs" role="tablist" aria-label="Learn topics">
+      <div id="learn-tabs" role="tablist" aria-label="Archive topics">
         <button
           class="learn-tab"
           role="tab"
@@ -300,6 +317,15 @@
         >
           Instruments
         </button>
+        <button
+          class="learn-tab"
+          role="tab"
+          type="button"
+          data-topic="films"
+          aria-selected="false"
+        >
+          Films
+        </button>
       </div>
 
       <div id="learn-body" role="tabpanel" aria-live="polite"></div>
@@ -307,12 +333,190 @@
 
     <div id="zone-toast" role="status" aria-live="polite"></div>
 
+    <button type="button" id="cm-fab" aria-label="Open Somewhere Only We Know">
+      <span class="cm-fab-icon" aria-hidden="true">✦</span>
+      <span>Somewhere Only We Know</span>
+    </button>
+
+    <div id="cm-layer" hidden>
+      <section
+        id="cm-window"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Somewhere Only We Know"
+      >
+        <header id="cm-head">
+          <button type="button" id="cm-new">+ New post</button>
+          <div id="cm-tabs" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              data-view="feed"
+              aria-selected="true"
+            >
+              Feed
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-view="favorites"
+              aria-selected="false"
+            >
+              Favorites
+            </button>
+          </div>
+          <button
+            type="button"
+            id="cm-close"
+            aria-label="Close Somewhere Only We Know"
+          >
+            ×
+          </button>
+        </header>
+
+        <div id="cm-scroll">
+          <div id="cm-compose" hidden>
+            <label class="cm-file">
+              <input
+                id="cm-file"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+              />
+              <span id="cm-drop">Choose a picture</span>
+              <img id="cm-preview" alt="Preview of your picture" hidden />
+            </label>
+            <label class="cm-cap"
+              >Caption
+              <textarea
+                id="cm-caption"
+                maxlength="280"
+                rows="3"
+                placeholder="Say something about it…"
+              ></textarea>
+            </label>
+            <p class="cm-count">
+              <span id="cm-left">280</span> characters left
+            </p>
+            <p id="cm-error" role="alert"></p>
+            <div class="cm-actions">
+              <button type="button" id="cm-cancel">Cancel</button>
+              <button type="button" id="cm-send">Post</button>
+            </div>
+          </div>
+
+          <div id="cm-list"></div>
+          <p id="cm-note" class="cm-note"></p>
+          <div id="cm-foot" hidden>
+            <button type="button" id="cm-clear">Clear all</button>
+          </div>
+          <div id="cm-sentinel"></div>
+        </div>
+
+        <footer id="cm-bottom">
+          <span id="cm-name"></span>
+          <button type="button" id="cm-out">Sign out</button>
+        </footer>
+
+        <div
+          id="cm-confirm"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="cm-confirm-text"
+          hidden
+        >
+          <div id="cm-confirm-box">
+            <p id="cm-confirm-text"></p>
+            <div id="cm-confirm-actions">
+              <button type="button" id="cm-confirm-no">Cancel</button>
+              <button type="button" id="cm-confirm-yes">Delete</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="auth-modal" hidden>
+      <div id="auth-backdrop"></div>
+      <form
+        id="auth-box"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-title"
+        novalidate
+      >
+        <div class="auth-art" aria-hidden="true">
+          <img src="/img/auth-astronaut.png" alt="" />
+        </div>
+        <button type="button" id="auth-close" aria-label="Close">×</button>
+        <p class="eyebrow">Somewhere Only We Know</p>
+        <h2 id="auth-title">A Home for Memories</h2>
+        <p id="auth-reason" role="status" hidden></p>
+
+        <div id="auth-tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            data-mode="login"
+            aria-selected="true"
+          >
+            Sign in
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-mode="register"
+            aria-selected="false"
+          >
+            Register
+          </button>
+        </div>
+
+        <label
+          >Username
+          <input
+            id="auth-user"
+            type="text"
+            autocomplete="username"
+            maxlength="20"
+            required
+          />
+        </label>
+        <label
+          >Password
+          <input
+            id="auth-pass"
+            type="password"
+            autocomplete="current-password"
+            maxlength="128"
+            required
+          />
+        </label>
+        <label id="auth-again-row" hidden
+          >Confirm password
+          <input
+            id="auth-again"
+            type="password"
+            autocomplete="new-password"
+            maxlength="128"
+          />
+        </label>
+
+        <p id="auth-hint" class="auth-hint"></p>
+        <p id="auth-error" role="alert"></p>
+        <button type="submit" id="auth-submit">Sign in</button>
+      </form>
+    </div>
+
     <script src="/js/app.js"></script>
     <script src="/js/hero-auto.js"></script>
     <script src="/js/planets.js"></script>
     <script src="/js/universe.js"></script>
     <script src="/js/photos.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/favs.js"></script>
+    <script src="/js/hearts.js"></script>
     <script src="/js/zones.js"></script>
+    <script src="/js/community.js"></script>
     <script src="/js/learn.js"></script>
     <script src="/js/astronaut.js"></script>
     <script src="/js/dream.js"></script>

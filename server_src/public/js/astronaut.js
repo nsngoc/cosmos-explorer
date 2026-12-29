@@ -1,6 +1,6 @@
 (() => {
   const zone = document.getElementById("zone-learn");
-  if (!zone) return;
+  if (!zone || document.getElementById("astro")) return;
 
   const box = document.createElement("div");
   box.id = "astro";

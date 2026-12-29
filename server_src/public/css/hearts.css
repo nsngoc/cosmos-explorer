@@ -1,0 +1,69 @@
+.name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.name-row h3 {
+  margin: 0;
+}
+
+.detail-heart {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 1px solid rgba(242, 243, 250, 0.3);
+  border-radius: 50%;
+  background: rgba(3, 4, 9, 0.5);
+  color: var(--chu);
+  font-size: 1.05rem;
+  line-height: 1;
+  transition:
+    color 0.4s ease,
+    border-color 0.4s ease,
+    background 0.4s ease,
+    transform 0.4s ease;
+}
+
+.detail-heart:hover:not(:disabled) {
+  transform: scale(1.1);
+  border-color: rgba(255, 114, 182, 0.7);
+  background: rgba(3, 4, 9, 0.5);
+}
+
+.detail-heart[aria-pressed="true"],
+.detail-heart[aria-pressed="true"]:hover:not(:disabled) {
+  color: var(--hong);
+  border-color: rgba(255, 114, 182, 0.7);
+  background: rgba(255, 114, 182, 0.15);
+}
+
+.detail-heart:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#planet-name,
+#uni-name {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+#planet-desc,
+#uni-desc {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  letter-spacing: 0.005em;
+  word-spacing: normal;
+  text-align: left;
+  text-justify: auto;
+  hyphens: none;
+}
