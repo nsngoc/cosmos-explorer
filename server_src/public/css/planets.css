@@ -1,0 +1,238 @@
+/* ============================================================
+   Phần Hệ Mặt Trời: dải hành tinh xếp ngang, bấm để xem chú thích
+   ============================================================ */
+
+#planets {
+  /* Font tiêu đề: chép dòng font-family của #hero-question vào đây để cùng "giọng" */
+  --font-title: "Bookman Old Style", "Palatino Linotype", Georgia, serif;
+  --font-data: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  position: relative;
+  isolation: isolate;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 6rem;
+}
+
+/* Vầng sáng cam, tím và xanh rất nhẹ phía sau, tạo cảm giác bí ẩn */
+#planets::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 30% 40% at 0% 45%, rgba(255, 120, 80, 0.12), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 55% 40%, rgba(106, 76, 255, 0.14), transparent 70%),
+    radial-gradient(ellipse 35% 35% at 90% 55%, rgba(74, 168, 255, 0.08), transparent 70%);
+}
+
+.solar-head {
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--nhan-sang);
+}
+
+#planets-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+}
+
+/* ---------- Bố cục máy tính: dải hành tinh bên trái, chú thích bên phải, cùng một hàng (cùng mép trên) ---------- */
+@media (min-width: 901px) {
+  #planets {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: 1.75rem;
+    align-items: start;
+  }
+
+  .solar-head       { grid-column: 1 / -1; }
+  #solar-stage      { grid-column: 1; grid-row: 2; }
+
+  /* Khung chú thích ôm sát chữ: cao đúng bằng nội dung, không chừa khoảng trống */
+  #planet-caption   { grid-column: 2; grid-row: 2; align-self: start; }
+}
+
+/* ---------- Dải hành tinh ---------- */
+#solar-stage {
+  overflow-x: auto;                /* màn hình hẹp: vuốt ngang để xem hết */
+  overflow-y: hidden;
+  scrollbar-width: none;
+  border-radius: 1rem;
+  border: 1px solid var(--vien);
+  background: rgba(3, 4, 9, 0.55);
+}
+
+#solar-stage::-webkit-scrollbar {
+  display: none;
+}
+
+#solar-canvas {
+  display: block;
+  touch-action: pan-x pan-y;
+}
+
+/* Gợi ý vuốt ngang: chỉ hiện trên màn hình hẹp */
+.swipe-hint {
+  display: none;
+  margin: 0.6rem 0 1.2rem;
+  font-family: var(--font-data);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--chu-phu);
+}
+
+/* Hàng nút tên hành tinh: dùng được bằng bàn phím và trên điện thoại */
+#solar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.35rem;
+  font-size: 0.82rem;
+  color: var(--chu-phu);
+  background: rgba(23, 26, 42, 0.7);
+  border: 1px solid var(--vien);
+}
+
+.chip img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.chip[aria-pressed="true"] {
+  color: var(--chu);
+  border-color: var(--nhan-sang);
+  background: rgba(106, 76, 255, 0.3);
+}
+
+/* ---------- Chú thích (nằm dưới dải hành tinh) ---------- */
+#planet-caption {
+  padding: 1.6rem 1.8rem;
+  background: rgba(10, 13, 28, 0.55);
+  border: 1px solid var(--vien);
+  border-radius: 1rem;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.intro-text {
+  margin: 0;
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+#planet-detail {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 1rem 1.2rem;
+  align-items: center;
+}
+
+#planet-img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+#planet-desc {
+  grid-column: 1 / -1;
+}
+
+#planet-type {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--nhan-sang);
+}
+
+#planet-name {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-title);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  line-height: 1.05;
+}
+
+#planet-desc {
+  margin: 0;
+  line-height: 1.65;
+  text-align: justify;
+  hyphens: auto;
+}
+
+#planet-stats {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.7rem 1.2rem;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--vien);
+}
+
+#planet-stats dt {
+  font-family: var(--font-data);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--chu-phu);
+  align-self: center;
+}
+
+#planet-stats dd {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Chú thích mới hiện lên nhẹ nhàng */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+#planet-caption.swap > div {
+  animation: fade-up 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- Màn hình hẹp ---------- */
+@media (max-width: 900px) {
+  .swipe-hint {
+    display: block;
+  }
+
+  #planets {
+    padding: 3.5rem 1.25rem 4rem;
+  }
+
+  #planet-caption {
+    padding: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #planet-caption.swap > div { animation: none; }
+}

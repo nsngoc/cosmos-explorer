@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cosmos Explorer</title>
     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/planets.css">
 </head>
 
 <body>
@@ -73,7 +74,38 @@
         </div>
     </section>
 
+     <section id="planets" aria-labelledby="planets-title">
+        <header class="solar-head">
+            <p class="eyebrow">Our neighbourhood</p>
+            <h2 id="planets-title">The Solar System</h2>
+        </header>
+
+        <div id="solar-stage">
+            <canvas id="solar-canvas" role="img"
+                aria-label="The Sun and the planets in a row. Choose one to read about it."></canvas>
+        </div>
+        <p class="swipe-hint">Swipe sideways to travel across the system</p>
+
+
+        <article id="planet-caption" aria-live="polite">
+            <div id="planet-intro">
+                <p class="eyebrow">Eight worlds, one star</p>
+                <p class="intro-text">Choose a world, and read its story.</p>
+            </div>
+            <div id="planet-detail" hidden>
+                <img id="planet-img" alt="" width="150" height="150">
+                <div>
+                    <p id="planet-type"></p>
+                    <h3 id="planet-name"></h3>
+                    <p id="planet-desc"></p>
+                </div>
+                <dl id="planet-stats"></dl>
+            </div>
+        </article>
+    </section>
+
     <script src="/js/app.js"></script>
+      <script src="/js/planets.js"></script>
 </body>
 
 </html>
