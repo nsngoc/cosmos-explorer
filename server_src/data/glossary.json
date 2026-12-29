@@ -1,16 +1,138 @@
 [
-  { "term": "Asteroid", "definition": "A small rocky body that orbits the Sun, found mostly in the belt between Mars and Jupiter." },
-  { "term": "Black hole", "definition": "A region of space where gravity is so strong that nothing, not even light, can escape from it." },
-  { "term": "Comet", "definition": "An icy body that develops a glowing tail of gas and dust when it gets close to the Sun." },
-  { "term": "Constellation", "definition": "A group of stars that appear to form a pattern in the sky, such as Orion or the Big Dipper." },
-  { "term": "Dwarf planet", "definition": "A round body that orbits the Sun but has not cleared its orbit of other objects, for example Pluto." },
-  { "term": "Eclipse", "definition": "An event in which one celestial body moves into the shadow of another or blocks the light from it." },
-  { "term": "Exoplanet", "definition": "A planet that orbits a star other than our Sun." },
-  { "term": "Galaxy", "definition": "A huge system of stars, gas, dust and dark matter held together by gravity." },
-  { "term": "Light-year", "definition": "The distance light travels in one year, about 9.46 trillion kilometers." },
-  { "term": "Meteor", "definition": "The streak of light seen when a small piece of space rock burns up in Earth's atmosphere." },
-  { "term": "Nebula", "definition": "A giant cloud of gas and dust in space, often a birthplace of new stars." },
-  { "term": "Orbit", "definition": "The curved path an object follows as it moves around another object because of gravity." },
-  { "term": "Redshift", "definition": "The stretching of light to longer, redder wavelengths, which happens when a source moves away from us." },
-  { "term": "Supernova", "definition": "The powerful explosion of a star at the end of its life, briefly shining brighter than a whole galaxy." }
+  {
+    "term": "Asteroid",
+    "definition": "A small rocky body that orbits the Sun, found mostly in the belt between Mars and Jupiter."
+  },
+  {
+    "term": "Black hole",
+    "definition": "A region of space where gravity is so strong that nothing, not even light, can escape from it."
+  },
+  {
+    "term": "Comet",
+    "definition": "An icy body that develops a glowing tail of gas and dust when it gets close to the Sun."
+  },
+  {
+    "term": "Constellation",
+    "definition": "A group of stars that appear to form a pattern in the sky, such as Orion or the Big Dipper."
+  },
+  {
+    "term": "Dwarf planet",
+    "definition": "A round body that orbits the Sun but has not cleared its orbit of other objects, for example Pluto."
+  },
+  {
+    "term": "Eclipse",
+    "definition": "An event in which one celestial body moves into the shadow of another or blocks the light from it."
+  },
+  {
+    "term": "Exoplanet",
+    "definition": "A planet that orbits a star other than our Sun."
+  },
+  {
+    "term": "Galaxy",
+    "definition": "A huge system of stars, gas, dust and dark matter held together by gravity."
+  },
+  {
+    "term": "Light-year",
+    "definition": "The distance light travels in one year, about 9.46 trillion kilometers."
+  },
+  {
+    "term": "Meteor",
+    "definition": "The streak of light seen when a small piece of space rock burns up in Earth's atmosphere."
+  },
+  {
+    "term": "Nebula",
+    "definition": "A giant cloud of gas and dust in space, often a birthplace of new stars."
+  },
+  {
+    "term": "Orbit",
+    "definition": "The curved path an object follows as it moves around another object because of gravity."
+  },
+  {
+    "term": "Redshift",
+    "definition": "The stretching of light to longer, redder wavelengths, which happens when a source moves away from us."
+  },
+  {
+    "term": "Supernova",
+    "definition": "The powerful explosion of a star at the end of its life, briefly shining brighter than a whole galaxy."
+  },
+  {
+    "term": "Aurora",
+    "definition": "Glowing light seen near the poles, made when charged particles from the Sun strike gases in a planet's upper atmosphere."
+  },
+  {
+    "term": "Big Bang",
+    "definition": "The hot, dense beginning of the universe about 13.8 billion years ago. Space itself has been expanding ever since."
+  },
+  {
+    "term": "Cosmic microwave background",
+    "definition": "The faint glow left over from the early universe, released about 380,000 years after the Big Bang and now seen as microwaves."
+  },
+  {
+    "term": "Dark energy",
+    "definition": "A mysterious effect that appears to be making the expansion of the universe speed up."
+  },
+  {
+    "term": "Dark matter",
+    "definition": "Invisible matter that gives off no light but shows itself through its gravity. It seems to outweigh ordinary matter in galaxies."
+  },
+  {
+    "term": "Event horizon",
+    "definition": "The boundary around a black hole beyond which nothing, not even light, can escape."
+  },
+  {
+    "term": "Gravitational waves",
+    "definition": "Ripples in space and time made by violent events, such as two black holes merging."
+  },
+  {
+    "term": "Gravity",
+    "definition": "The force that pulls masses toward each other. It keeps planets in orbit and holds stars and galaxies together."
+  },
+  {
+    "term": "Habitable zone",
+    "definition": "The range of distances from a star where a planet could have liquid water on its surface."
+  },
+  {
+    "term": "Neutron star",
+    "definition": "The super-dense core left behind when a massive star explodes, far denser than anything on Earth."
+  },
+  {
+    "term": "Nuclear fusion",
+    "definition": "The process in which light atomic nuclei join to form heavier ones, releasing the energy that powers stars."
+  },
+  {
+    "term": "Parsec",
+    "definition": "A unit of distance equal to about 3.26 light-years."
+  },
+  {
+    "term": "Pulsar",
+    "definition": "A spinning neutron star that sends out beams of radiation, seen from Earth as regular pulses as it turns."
+  },
+  {
+    "term": "Quasar",
+    "definition": "The extremely bright core of a distant galaxy, powered by a supermassive black hole swallowing gas."
+  },
+  {
+    "term": "Red giant",
+    "definition": "A large, cool, reddish star in a late stage of life, after it has used up the hydrogen in its core."
+  },
+  {
+    "term": "Satellite",
+    "definition": "An object that orbits a larger one. Natural ones are moons, and artificial ones are launched by people."
+  },
+  {
+    "term": "Solar wind",
+    "definition": "A stream of charged particles flowing outward from the Sun in all directions."
+  },
+  {
+    "term": "Spectrum",
+    "definition": "Light spread out by wavelength, like a rainbow. Astronomers read it to learn what distant objects are made of."
+  },
+  {
+    "term": "Telescope",
+    "definition": "An instrument that collects light or other radiation to make faraway objects look brighter and clearer."
+  },
+  {
+    "term": "White dwarf",
+    "definition": "The small, hot, dense core left when a Sun-like star has finished burning its fuel."
+  }
 ]

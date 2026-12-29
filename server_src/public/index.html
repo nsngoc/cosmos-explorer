@@ -9,6 +9,9 @@
     <link rel="stylesheet" href="/css/universe.css" />
     <link rel="stylesheet" href="/css/photos.css" />
     <link rel="stylesheet" href="/css/polish.css" />
+    <link rel="stylesheet" href="/css/zones.css" />
+    <link rel="stylesheet" href="/css/learn.css" />
+    <link rel="stylesheet" href="/css/astronaut.css" />
     <link rel="stylesheet" href="/css/dream.css" />
     <link rel="stylesheet" href="/css/hero-auto.css" />
   </head>
@@ -52,7 +55,6 @@
         <div class="step-head">
           <p id="step-chapter"></p>
           <p id="step-when"></p>
-          <p id="step-when"></p>
           <h2 id="step-title"></h2>
           <p id="step-idea"></p>
         </div>
@@ -92,7 +94,6 @@
           value="50"
           aria-label="Volume"
         />
-        <span id="music-label"></span>
         <button id="music-btn" type="button" aria-label="Play music">
           <svg
             class="ic-off"
@@ -130,114 +131,190 @@
       </div>
     </section>
 
-    <div id="page-grid">
-      <div id="page-main">
-        <section id="universe" aria-labelledby="universe-title">
-          <header class="solar-head">
-            <p class="eyebrow">Scroll to zoom</p>
-            <h2 id="universe-title">The Universe</h2>
-          </header>
+    <nav id="zone-tabs" aria-label="Sections">
+      <div role="tablist" style="display: contents">
+        <button
+          class="zone-tab"
+          role="tab"
+          type="button"
+          data-zone="explore"
+          aria-selected="true"
+        >
+          Explore
+        </button>
+        <button
+          class="zone-tab"
+          role="tab"
+          type="button"
+          data-zone="learn"
+          aria-selected="false"
+        >
+          Learn
+        </button>
+      </div>
+      <button
+        class="zone-tab action"
+        id="tab-community"
+        type="button"
+        aria-haspopup="dialog"
+      >
+        Community
+      </button>
+    </nav>
 
-          <div id="uni-stage">
-            <canvas
-              id="uni-canvas"
-              role="img"
-              aria-label="Zoomable map from nearby galaxies down to the stars around the Sun. Scroll to zoom, click an object to read about it."
-            ></canvas>
-            <div id="uni-levels" role="group" aria-label="Zoom level">
-              <button type="button" data-step="-0.8" aria-label="Zoom out">
-                &minus;
-              </button>
-              <button type="button" data-log="-5.4" aria-pressed="false">
-                Galaxies
-              </button>
-              <button type="button" data-log="-2.5" aria-pressed="false">
-                Milky Way
-              </button>
-              <button type="button" data-log="0.4" aria-pressed="false">
-                Nearby stars
-              </button>
-              <button type="button" data-goto="#planets">
-                Solar System &darr;
-              </button>
-              <button type="button" data-step="0.8" aria-label="Zoom in">
-                +
-              </button>
-            </div>
-          </div>
+    <div id="zone-explore" class="zone">
+      <div id="page-grid">
+        <div id="page-main">
+          <section id="universe" aria-labelledby="universe-title">
+            <header class="solar-head">
+              <p class="eyebrow">Scroll to zoom</p>
+              <h2 id="universe-title">The Universe</h2>
+            </header>
 
-          <article id="uni-caption" aria-live="polite">
-            <div id="uni-intro">
-              <p class="eyebrow">From galaxies to stars</p>
-              <p class="intro-text">
-                Scroll to dive in. Click anything to read its story.
-              </p>
-            </div>
-            <div id="uni-detail" hidden>
-              <figure id="uni-photo-wrap" hidden>
-                <img id="uni-photo" alt="" width="640" height="256" />
-              </figure>
-              <div>
-                <p id="uni-type"></p>
-                <h3 id="uni-name"></h3>
+            <div id="uni-stage">
+              <canvas
+                id="uni-canvas"
+                role="img"
+                aria-label="Zoomable map from nearby galaxies down to the stars around the Sun. Scroll to zoom, click an object to read about it."
+              ></canvas>
+              <div id="uni-levels" role="group" aria-label="Zoom level">
+                <button type="button" data-step="-0.8" aria-label="Zoom out">
+                  &minus;
+                </button>
+                <button type="button" data-log="-5.4" aria-pressed="false">
+                  Galaxies
+                </button>
+                <button type="button" data-log="-2.5" aria-pressed="false">
+                  Milky Way
+                </button>
+                <button type="button" data-log="0.4" aria-pressed="false">
+                  Nearby stars
+                </button>
+                <button type="button" data-goto="#planets">
+                  Solar System &darr;
+                </button>
+                <button type="button" data-step="0.8" aria-label="Zoom in">
+                  +
+                </button>
               </div>
-              <p id="uni-desc"></p>
-              <dl id="uni-stats"></dl>
             </div>
-          </article>
-        </section>
 
-        <section id="planets" aria-labelledby="planets-title">
-          <header class="solar-head">
-            <p class="eyebrow">Our neighbourhood</p>
-            <h2 id="planets-title">The Solar System</h2>
-          </header>
-
-          <div id="solar-stage">
-            <canvas
-              id="solar-canvas"
-              aria-label="Map of the solar system. Click a world."
-            ></canvas>
-          </div>
-          <p class="swipe-hint">Swipe sideways to travel outward</p>
-
-          <article id="planet-caption" aria-live="polite">
-            <div id="planet-intro">
-              <p class="eyebrow">Eight worlds, one star</p>
-              <p class="intro-text">Choose a world, and read its story.</p>
-            </div>
-            <div id="planet-detail" hidden>
-              <img id="planet-img" alt="" width="150" height="150" />
-              <div>
-                <p id="planet-type"></p>
-                <h3 id="planet-name"></h3>
-                <p id="planet-desc"></p>
+            <article id="uni-caption" aria-live="polite">
+              <div id="uni-intro">
+                <p class="eyebrow">From galaxies to stars</p>
+                <p class="intro-text">
+                  Scroll to dive in. Click anything to read its story.
+                </p>
               </div>
-              <dl id="planet-stats"></dl>
+              <div id="uni-detail" hidden>
+                <figure id="uni-photo-wrap" hidden>
+                  <img id="uni-photo" alt="" width="640" height="256" />
+                </figure>
+                <div>
+                  <p id="uni-type"></p>
+                  <h3 id="uni-name"></h3>
+                </div>
+                <p id="uni-desc"></p>
+                <dl id="uni-stats"></dl>
+              </div>
+            </article>
+          </section>
+
+          <section id="planets" aria-labelledby="planets-title">
+            <header class="solar-head">
+              <p class="eyebrow">Our neighbourhood</p>
+              <h2 id="planets-title">The Solar System</h2>
+            </header>
+
+            <div id="solar-stage">
+              <canvas
+                id="solar-canvas"
+                aria-label="Map of the solar system. Click a world."
+              ></canvas>
             </div>
-          </article>
-        </section>
+            <p class="swipe-hint">Swipe sideways to travel outward</p>
+
+            <article id="planet-caption" aria-live="polite">
+              <div id="planet-intro">
+                <p class="eyebrow">Eight worlds, one star</p>
+                <p class="intro-text">Choose a world, and read its story.</p>
+              </div>
+              <div id="planet-detail" hidden>
+                <img id="planet-img" alt="" width="150" height="150" />
+                <div>
+                  <p id="planet-type"></p>
+                  <h3 id="planet-name"></h3>
+                  <p id="planet-desc"></p>
+                </div>
+                <dl id="planet-stats"></dl>
+              </div>
+            </article>
+          </section>
+        </div>
+
+        <aside id="photo-rail" aria-labelledby="photo-title">
+          <div class="photo-head">
+            <p class="eyebrow">From NASA's archive</p>
+            <h2 id="photo-title">Photo Stream</h2>
+          </div>
+          <div id="photo-topics" role="group" aria-label="Photo topic"></div>
+          <div id="photo-list-wrap">
+            <div id="photo-list"></div>
+            <div id="photo-status" hidden></div>
+            <div id="photo-sentinel"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div id="zone-learn" class="zone" hidden>
+      <header class="solar-head">
+        <p class="eyebrow">Learn</p>
+        <h2 id="learn-title">The Language of Space</h2>
+      </header>
+
+      <div id="learn-tabs" role="tablist" aria-label="Learn topics">
+        <button
+          class="learn-tab"
+          role="tab"
+          type="button"
+          data-topic="glossary"
+          aria-selected="true"
+        >
+          Glossary A–Z
+        </button>
+        <button
+          class="learn-tab"
+          role="tab"
+          type="button"
+          data-topic="missions"
+          aria-selected="false"
+        >
+          Missions
+        </button>
+        <button
+          class="learn-tab"
+          role="tab"
+          type="button"
+          data-topic="instruments"
+          aria-selected="false"
+        >
+          Instruments
+        </button>
       </div>
 
-      <aside id="photo-rail" aria-labelledby="photo-title">
-        <div class="photo-head">
-          <p class="eyebrow">From NASA's archive</p>
-          <h2 id="photo-title">Photo Stream</h2>
-        </div>
-        <div id="photo-topics" role="group" aria-label="Photo topic"></div>
-        <div id="photo-list-wrap">
-          <div id="photo-list"></div>
-          <div id="photo-status" hidden></div>
-          <div id="photo-sentinel"></div>
-        </div>
-      </aside>
+      <div id="learn-body" role="tabpanel" aria-live="polite"></div>
     </div>
 
+    <div id="zone-toast" role="status" aria-live="polite"></div>
+
     <script src="/js/app.js"></script>
+    <script src="/js/hero-auto.js"></script>
     <script src="/js/planets.js"></script>
     <script src="/js/universe.js"></script>
     <script src="/js/photos.js"></script>
+    <script src="/js/zones.js"></script>
+    <script src="/js/learn.js"></script>
+    <script src="/js/astronaut.js"></script>
     <script src="/js/dream.js"></script>
-    <script src="/js/hero-auto.js"></script>
   </body>
 </html>

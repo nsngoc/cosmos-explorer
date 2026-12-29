@@ -1,5 +1,102 @@
 [
-  { "id": 1, "name": "Hubble Space Telescope", "type": "Space telescope", "agency": "NASA / ESA", "launched": 1990, "description": "Orbits Earth and has captured some of the sharpest visible-light images of the cosmos.", "image_url": null, "thumbnail": null },
-  { "id": 2, "name": "James Webb Space Telescope", "type": "Space telescope", "agency": "NASA / ESA / CSA", "launched": 2021, "description": "A large infrared telescope that studies the early universe, galaxies, stars and exoplanets.", "image_url": null, "thumbnail": null },
-  { "id": 3, "name": "Perseverance", "type": "Rover", "agency": "NASA", "launched": 2020, "description": "A rover exploring Jezero Crater on Mars, collecting rock samples and searching for signs of ancient life.", "image_url": null, "thumbnail": null }
+  {
+    "id": 1,
+    "name": "Hubble Space Telescope",
+    "type": "Space telescope",
+    "agency": "NASA / ESA",
+    "launched": 1990,
+    "description": "Orbits Earth and has captured some of the sharpest visible-light images of the cosmos.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 2,
+    "name": "James Webb Space Telescope",
+    "type": "Space telescope",
+    "agency": "NASA / ESA / CSA",
+    "launched": 2021,
+    "description": "A large infrared telescope that studies the early universe, galaxies, stars and exoplanets.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 3,
+    "name": "Perseverance",
+    "type": "Rover",
+    "agency": "NASA",
+    "launched": 2020,
+    "description": "A rover exploring Jezero Crater on Mars, collecting rock samples and searching for signs of ancient life.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 4,
+    "name": "Chandra X-ray Observatory",
+    "type": "Space telescope",
+    "agency": "NASA",
+    "launched": 1999,
+    "description": "Observes X-rays from the hottest and most energetic places, such as black holes, exploded stars and galaxy clusters.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 5,
+    "name": "Spitzer Space Telescope",
+    "type": "Space telescope",
+    "agency": "NASA",
+    "launched": 2003,
+    "description": "Looked at the universe in infrared light, revealing cool dust and newborn stars. It was retired in 2020.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 6,
+    "name": "Kepler Space Telescope",
+    "type": "Space telescope",
+    "agency": "NASA",
+    "launched": 2009,
+    "description": "Found thousands of exoplanets by watching stars dim slightly as planets crossed in front of them. Its mission ended in 2018.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 7,
+    "name": "TESS",
+    "type": "Space telescope",
+    "agency": "NASA",
+    "launched": 2018,
+    "description": "Surveys nearby bright stars across almost the whole sky, looking for planets passing in front of them.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 8,
+    "name": "ALMA",
+    "type": "Radio telescope array",
+    "agency": "International partnership",
+    "launched": 2013,
+    "description": "An array of 66 radio antennas high in the Atacama Desert in Chile, studying cold gas and dust where stars and planets form.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 9,
+    "name": "LIGO",
+    "type": "Gravitational-wave detector",
+    "agency": "NSF / Caltech / MIT",
+    "launched": 2015,
+    "description": "Made the first direct detection of gravitational waves in 2015, from two black holes that merged far away.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 10,
+    "name": "Event Horizon Telescope",
+    "type": "Radio telescope network",
+    "agency": "International collaboration",
+    "launched": 2017,
+    "description": "Links radio telescopes around the world into one Earth-sized instrument. It captured the first image of a black hole, in the galaxy M87.",
+    "image_url": null,
+    "thumbnail": null
+  }
 ]

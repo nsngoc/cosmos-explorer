@@ -1,5 +1,134 @@
 [
-  { "id": 1, "name": "Apollo 11", "agency": "NASA", "start_year": 1969, "end_year": 1969, "target": "Moon", "status": "Completed", "summary": "The first mission to land humans on the Moon, in July 1969.", "image_url": null, "thumbnail": null },
-  { "id": 2, "name": "Viking 1", "agency": "NASA", "start_year": 1975, "end_year": 1982, "target": "Mars", "status": "Completed", "summary": "Launched in 1975, its lander touched down on Mars in 1976 and sent back the first long-lasting surface data.", "image_url": null, "thumbnail": null },
-  { "id": 3, "name": "Cassini-Huygens", "agency": "NASA / ESA / ASI", "start_year": 1997, "end_year": 2017, "target": "Saturn", "status": "Completed", "summary": "Orbited Saturn for 13 years and dropped the Huygens probe onto the surface of the moon Titan.", "image_url": null, "thumbnail": null }
+  {
+    "id": 1,
+    "name": "Apollo 11",
+    "agency": "NASA",
+    "start_year": 1969,
+    "end_year": 1969,
+    "target": "Moon",
+    "status": "Completed",
+    "summary": "The first mission to land humans on the Moon, in July 1969.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 2,
+    "name": "Viking 1",
+    "agency": "NASA",
+    "start_year": 1975,
+    "end_year": 1982,
+    "target": "Mars",
+    "status": "Completed",
+    "summary": "Launched in 1975, its lander touched down on Mars in 1976 and sent back the first long-lasting surface data.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 3,
+    "name": "Cassini-Huygens",
+    "agency": "NASA / ESA / ASI",
+    "start_year": 1997,
+    "end_year": 2017,
+    "target": "Saturn",
+    "status": "Completed",
+    "summary": "Orbited Saturn for 13 years and dropped the Huygens probe onto the surface of the moon Titan.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 4,
+    "name": "Voyager 1",
+    "agency": "NASA",
+    "start_year": 1977,
+    "end_year": null,
+    "target": "Interstellar space",
+    "status": "Ongoing",
+    "summary": "Launched in 1977, it flew past Jupiter and Saturn and in 2012 became the first human-made object to enter interstellar space.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 5,
+    "name": "Voyager 2",
+    "agency": "NASA",
+    "start_year": 1977,
+    "end_year": null,
+    "target": "Outer planets",
+    "status": "Ongoing",
+    "summary": "The only spacecraft to have visited Uranus and Neptune, it flew past all four giant planets before heading into interstellar space.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 6,
+    "name": "New Horizons",
+    "agency": "NASA",
+    "start_year": 2006,
+    "end_year": null,
+    "target": "Pluto and the Kuiper Belt",
+    "status": "Ongoing",
+    "summary": "Gave us the first close-up views of Pluto in 2015, then flew past the distant object Arrokoth in 2019.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 7,
+    "name": "Curiosity",
+    "agency": "NASA",
+    "start_year": 2011,
+    "end_year": null,
+    "target": "Mars",
+    "status": "Ongoing",
+    "summary": "A car-sized rover that landed in Gale Crater in 2012 and found that ancient Mars had conditions suitable for life.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 8,
+    "name": "Juno",
+    "agency": "NASA",
+    "start_year": 2011,
+    "end_year": null,
+    "target": "Jupiter",
+    "status": "Ongoing",
+    "summary": "Launched in 2011 and in orbit around Jupiter since 2016, it studies the giant planet's atmosphere, magnetic field and interior.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 9,
+    "name": "Parker Solar Probe",
+    "agency": "NASA",
+    "start_year": 2018,
+    "end_year": null,
+    "target": "Sun",
+    "status": "Ongoing",
+    "summary": "Flies through the Sun's outer atmosphere, closer to our star than any spacecraft before it.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 10,
+    "name": "Rosetta",
+    "agency": "ESA",
+    "start_year": 2004,
+    "end_year": 2016,
+    "target": "Comet 67P",
+    "status": "Completed",
+    "summary": "Became the first spacecraft to orbit a comet and sent the Philae lander down to its surface in 2014.",
+    "image_url": null,
+    "thumbnail": null
+  },
+  {
+    "id": 11,
+    "name": "Artemis I",
+    "agency": "NASA",
+    "start_year": 2022,
+    "end_year": 2022,
+    "target": "Moon",
+    "status": "Completed",
+    "summary": "An uncrewed test flight in which the Orion capsule travelled around the Moon and returned to Earth, preparing for crewed missions.",
+    "image_url": null,
+    "thumbnail": null
+  }
 ]
