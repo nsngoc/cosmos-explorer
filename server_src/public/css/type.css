@@ -6,6 +6,8 @@
 }
 
 #step-title {
+  font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+  line-height: 1.15;
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   font-weight: 400;
   letter-spacing: 0.01em;
@@ -13,7 +15,7 @@
 
 #step-idea {
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   letter-spacing: 0.01em;
 }
 
@@ -22,8 +24,8 @@
 #step-sources {
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   font-weight: 400;
-  font-size: 1.05rem;
-  line-height: 1.85;
+  font-size: 1.28rem;
+  line-height: 1.75;
   letter-spacing: 0.005em;
 }
 
@@ -41,4 +43,39 @@
     -apple-system,
     Roboto,
     sans-serif;
+}
+
+#step-fact {
+  font-size: 1.12rem;
+}
+
+#step-chapter {
+  font-size: 0.95rem;
+}
+
+#step-when,
+#step-count {
+  font-size: 0.85rem;
+}
+
+@media (min-width: 801px) {
+  #hero {
+    height: 30rem;
+  }
+}
+
+@media (max-width: 800px) {
+  #step-title {
+    font-size: 1.9rem;
+  }
+  #step-idea {
+    font-size: 1.15rem;
+  }
+  #step-desc,
+  #step-sources {
+    font-size: 1.1rem;
+  }
+  #step-fact {
+    font-size: 1rem;
+  }
 }
