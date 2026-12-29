@@ -1,7 +1,3 @@
-// ============================================================
-// Phần Hệ Mặt Trời: dải hành tinh xếp ngang (có Mặt Trời và Sao Diêm Vương), bấm để xem chú thích
-// Bọc trong (() => { ... })() để các biến không đụng với app.js
-// ============================================================
 (() => {
   const section = document.getElementById('planets');
   const stage = document.getElementById('solar-stage');
@@ -13,7 +9,6 @@
   const TAU = Math.PI * 2;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Mỗi hành tinh: vị trí ngang (tỉ lệ so với chiều rộng) và kích thước (tỉ lệ so với chiều cao)
   const LOOK = {
     mercury: { at: 0.095, size: 0.034 },
     venus:   { at: 0.160, size: 0.046 },
@@ -25,34 +20,34 @@
     neptune: { at: 0.735, size: 0.059 },
     pluto:   { at: 0.835, size: 0.032 },
   };
-  const SPRITE_BODY_R = 128;           // bán kính thân hành tinh trong ảnh sprite (pixel)
-  const MIN_WIDTH = 700;               // hẹp hơn thì cho vuốt ngang thay vì bóp nhỏ
-  const STATS = [                      // [nhãn hiển thị, tên trường trong dữ liệu]
+  const SPRITE_BODY_R = 128;          
+  const MIN_WIDTH = 700;               
+  const STATS = [                      
     ['Diameter', 'diameter'],
     ['Mass', 'mass'],
     ['Distance', 'distance'],
     ['Temperature', 'temperature'],
     ['Moons', 'moons'],
-    ['Age', 'age'],                    // các thông số dưới đây chỉ Mặt Trời có
+    ['Age', 'age'],                    
     ['Class', 'spectral_class'],
     ['Planets', 'planets'],
   ];
 
-  const sun = { key: 'sun', name: 'Sun', kind: 'star', id: null };   // id lấy từ /api/stars khi khởi động
-  let bodies = [];                     // các hành tinh đang vẽ (không gồm Mặt Trời)
-  let entries = [];                    // Mặt Trời + các hành tinh, theo thứ tự hàng nút
-  let stars = [];                      // sao nền
+  const sun = { key: 'sun', name: 'Sun', kind: 'star', id: null };   
+  let bodies = [];                     
+  let entries = [];                    
+  let stars = [];                      
   let K = 1, W = 0, H = 0, cy = 0, sunX = 0, sunR = 0, dpr = 1;
-  let hovered = null;                  // mục đang rê chuột vào (hành tinh hoặc Mặt Trời)
-  let selected = null;                 // mục đang được chọn
+  let hovered = null;                  
+  let selected = null;               
   let visible = true;
-  const details = new Map();           // key -> chi tiết đã tải, khỏi tải lại
+  let lastT = 0;                       
+  const details = new Map();          
 
-  // ---------- Bố cục: tính lại khi đổi kích thước ----------
   function layout() {
     W = Math.max(stage.clientWidth, MIN_WIDTH);
     H = Math.round(Math.min(Math.max(W * 0.62, 360), 540));
-    K = Math.min(1, W / 1000);         // dải hẹp thì thu nhỏ hành tinh một chút cho khỏi chạm nhau
+    K = Math.min(1, W / 1000);         
     dpr = window.devicePixelRatio || 1;
     canvas.style.width = W + 'px';
     canvas.style.height = H + 'px';
@@ -62,16 +57,15 @@
 
     cy = H / 2;
     sunR = H * 0.62;
-    sunX = -sunR * 0.80;               // tâm Mặt Trời nằm ngoài mép trái, chỉ lộ một vòng cung
+    sunX = -sunR * 0.80;               
 
     bodies.forEach(b => {
       b.baseX = W * b.at;
-      b.a = b.baseX - sunX;                           // bán kính ngang của quỹ đạo
-      b.b = Math.min(b.a * 0.26, H * 0.48);           // bán kính dọc (dẹt)
-      b.frame = Math.max(b.size * H * K, 9) + 8;          // bán kính khung tròn bao quanh
+      b.a = b.baseX - sunX;                        
+      b.b = Math.min(b.a * 0.26, H * 0.48);          
+      b.frame = Math.max(b.size * H * K, 9) + 8;          
     });
 
-    // sao nền: vị trí cố định theo "hạt giống" để không nhảy khi đổi kích thước
     let seed = 7;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     stars = Array.from({ length: Math.round(W * H / 2600) }, () => ({
@@ -79,15 +73,13 @@
     }));
   }
 
-  // ---------- Vị trí từng hành tinh: trôi nhẹ dọc theo cung quỹ đạo ----------
   function place(b, t) {
-    const th = reduceMotion ? 0 : b.amp * Math.sin(t * b.w + b.ph);
+    const th = reduceMotion ? 0 : b.amp * Math.sin(b.tt * b.w + b.ph);
     b.x = sunX + b.a * Math.cos(th);
     b.y = cy + b.b * Math.sin(th);
-    b.r = Math.max(b.size * H * K, 9);
+    b.r = Math.max(b.size * H * K, 9) * (1 + 0.07 * b.act);
   }
 
-  // ---------- Vẽ ----------
   function drawStars(t) {
     for (const s of stars) {
       const a = 0.2 + 0.6 * (0.5 + 0.5 * Math.sin(t * 0.001 * s.sp + s.ph));
@@ -112,7 +104,6 @@
     ctx.arc(sunX, cy, R * 1.9, 0, TAU);
     ctx.fill();
 
-    // thân: rìa sáng trắng cam, bên trong đỏ cam
     g = ctx.createRadialGradient(sunX, cy, R * 0.55, sunX, cy, R);
     g.addColorStop(0, '#b3321a');
     g.addColorStop(0.7, '#ff7a35');
@@ -124,12 +115,12 @@
     ctx.fill();
 
     // Vòng sáng và tên khi rê chuột hoặc chọn Mặt Trời
-    const active = sun === hovered || sun === selected;
+    const active = sun.act > 0.02;
     if (active) {
       ctx.beginPath();
-      ctx.arc(sunX, cy, R + 7, 0, TAU);
+      ctx.arc(sunX, cy, R + 4 + 3 * sun.act, 0, TAU);
       ctx.lineWidth = 1.6;
-      ctx.strokeStyle = 'rgba(179, 162, 255, 0.95)';
+      ctx.strokeStyle = 'rgba(179, 162, 255,' + (0.95 * sun.act).toFixed(3) + ')';
       if (sun === selected) ctx.setLineDash([4, 5]);
       ctx.stroke();
       ctx.setLineDash([]);
@@ -137,7 +128,7 @@
     ctx.font = '600 11px ui-monospace, "Cascadia Mono", Consolas, monospace';
     ctx.textAlign = 'center';
     if ('letterSpacing' in ctx) ctx.letterSpacing = '3px';
-    ctx.fillStyle = active ? '#f2f3fa' : 'rgba(242, 243, 250, 0.7)';
+    ctx.fillStyle = 'rgba(242, 243, 250,' + (0.7 + 0.3 * sun.act).toFixed(3) + ')';
     ctx.fillText('SUN', sunX + R + 30, cy - 26);
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
   }
@@ -147,13 +138,11 @@
       ctx.beginPath();
       ctx.ellipse(sunX, cy, b.a, b.b, 0, 0, TAU);
       ctx.lineWidth = 1;
-      ctx.strokeStyle = b === selected ? 'rgba(179, 162, 255, 0.6)'
-                      : b === hovered  ? 'rgba(179, 162, 255, 0.38)'
-                      :                  'rgba(226, 230, 255, 0.13)';
+      const o = 0.13 + 0.25 * b.hv + 0.22 * b.sl;          // quỹ đạo sáng dần khi rê chuột, sáng hơn khi chọn
+      ctx.strokeStyle = 'rgba(' + (226 - 47 * b.act).toFixed(0) + ',' + (230 - 68 * b.act).toFixed(0) + ',255,' + o.toFixed(3) + ')';
       ctx.stroke();
     });
 
-    // vài đường elip trang trí, bắt chéo nhau cho có vẻ bí ẩn
     ctx.lineWidth = 1;
     ctx.strokeStyle = 'rgba(179, 162, 255, 0.10)';
     [['jupiter', 1.9], ['saturn', 1.8]].forEach(([key, f]) => {
@@ -172,7 +161,6 @@
   }
 
   function drawDots(t) {
-    // đường chấm chạy từ Mặt Trời ra xa, như một dòng chảy
     if (!bodies.length) return;
     const endX = bodies[bodies.length - 1].baseX + 50;
     ctx.save();
@@ -201,7 +189,6 @@
       ctx.fill();
     }
 
-    // Bóng đêm: phía xa Mặt Trời (bên phải) tối dần
     const dx = sunX - b.x, dy = cy - b.y;
     const len = Math.hypot(dx, dy) || 1;
     const ux = dx / len, uy = dy / len;
@@ -217,12 +204,11 @@
     ctx.fillRect(b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
     ctx.restore();
 
-    // Khung tròn mảnh bao quanh
-    const active = b === hovered || b === selected;
+    const active = b.act > 0.5;
     ctx.beginPath();
-    ctx.arc(b.x, b.y, b.frame, 0, TAU);
-    ctx.lineWidth = active ? 1.6 : 1;
-    ctx.strokeStyle = active ? 'rgba(179, 162, 255, 0.95)' : 'rgba(226, 230, 255, 0.28)';
+    ctx.arc(b.x, b.y, b.frame + 2 * b.act, 0, TAU);
+    ctx.lineWidth = 1 + 0.6 * b.act;
+    ctx.strokeStyle = 'rgba(' + (226 - 47 * b.act).toFixed(0) + ',' + (230 - 68 * b.act).toFixed(0) + ',255,' + (0.28 + 0.67 * b.act).toFixed(3) + ')';
     if (b === selected) {
       ctx.setLineDash([4, 5]);
       ctx.lineDashOffset = reduceMotion ? 0 : -t * 0.01;
@@ -230,17 +216,30 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Nhãn tên bên dưới
     ctx.font = '600 10px ui-monospace, "Cascadia Mono", Consolas, monospace';
     ctx.textAlign = 'center';
     if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
-    ctx.fillStyle = active ? '#f2f3fa' : 'rgba(160, 165, 189, 0.9)';
+    ctx.fillStyle = 'rgba(' + (160 + 82 * b.act).toFixed(0) + ',' + (165 + 78 * b.act).toFixed(0) + ',' + (189 + 61 * b.act).toFixed(0) + ',0.95)';
     const stagger = K < 0.85 && b.n % 2 ? 16 : 0;      // dải hẹp: tên so le lên xuống cho khỏi đè nhau
     ctx.fillText(b.name.toUpperCase(), b.x, b.y + b.frame + 18 + stagger);
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
   }
 
+  function ease(item, dt) {
+    const k = reduceMotion ? 1 : 1 - Math.exp(-dt * 6);
+    item.hv = (item.hv || 0) + ((item === hovered ? 1 : 0) - (item.hv || 0)) * k;
+    item.sl = (item.sl || 0) + ((item === selected ? 1 : 0) - (item.sl || 0)) * k;
+    item.act = Math.max(item.hv, item.sl);
+  }
+
   function draw(t) {
+    const dt = Math.min((t - lastT) / 1000 || 0.016, 0.1);
+    lastT = t;
+    ease(sun, dt);
+    bodies.forEach((b) => {
+      ease(b, dt);
+      b.tt += dt * 1000 * (1 - 0.88 * b.act);          // rê chuột vào thì hành tinh chậm lại và dừng êm
+    });
     ctx.clearRect(0, 0, W, H);
     drawStars(t);
     drawSun(t);
@@ -250,17 +249,15 @@
     bodies.forEach(b => drawBody(b, t));
   }
 
-  // ---------- Vòng lặp hoạt hình ----------
   function frame(now) {
     draw(now);
     if (visible && !reduceMotion) requestAnimationFrame(frame);
   }
 
-  function redraw() {                                 // dùng khi tắt chuyển động
+  function redraw() {                                
     if (reduceMotion) draw(performance.now());
   }
 
-  // ---------- Chuột và cảm ứng ----------
   function hit(ev) {
     const rect = canvas.getBoundingClientRect();
     const mx = ev.clientX - rect.left;
@@ -270,7 +267,7 @@
       const d = Math.hypot(mx - b.x, my - b.y);
       if (d <= Math.max(b.frame, 18) && d < bestD) { best = b; bestD = d; }
     });
-    if (!best && Math.hypot(mx - sunX, my - cy) <= sunR + 10) best = sun;   // bấm vào vòng cung Mặt Trời
+    if (!best && Math.hypot(mx - sunX, my - cy) <= sunR + 10) best = sun;   
     return best;
   }
 
@@ -285,7 +282,6 @@
     redraw();
   });
 
-  // Bàn phím: bấm vào dải hành tinh rồi dùng mũi tên trái/phải để đổi mục
   canvas.tabIndex = 0;
   canvas.addEventListener('keydown', (ev) => {
     if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
@@ -300,14 +296,12 @@
     if (item) select(item);
   });
 
-  // ---------- Chọn một hành tinh ----------
   function select(item) {
     selected = item;
     if (chipsBox) {
       [...chipsBox.children].forEach((c, n) => c.setAttribute('aria-pressed', String(entries[n] === item)));
     }
 
-    // Trên màn hình hẹp, dải hành tinh vuốt ngang được: đưa mục đã chọn vào giữa
     if (stage.scrollWidth > stage.clientWidth) {
       const x = item === sun ? 0 : item.baseX - stage.clientWidth / 2;
       stage.scrollTo({ left: x, behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -330,7 +324,7 @@
         return;
       }
     }
-    if (selected !== b) return;                       // người dùng đã chọn mục khác
+    if (selected !== b) return;                     
 
     document.getElementById('planet-intro').hidden = true;
     document.getElementById('planet-detail').hidden = false;
@@ -350,17 +344,18 @@
       dt.textContent = label;
       const dd = document.createElement('dd');
       dd.textContent = String(d[key]);
-      stats.append(dt, dd);
+      const cell = document.createElement('div');
+      cell.append(dt, dd);
+      stats.append(cell);
     });
 
-    caption.classList.remove('swap');                 // chạy lại hiệu ứng hiện lên
+    caption.classList.remove('swap');                 
     void caption.offsetWidth;
     caption.classList.add('swap');
   }
 
-  // ---------- Hàng nút tên hành tinh ----------
   function buildChips() {
-    if (!chipsBox) return;                            // đã bỏ hàng nút khỏi HTML thì thôi
+    if (!chipsBox) return;                           
     entries.forEach((b) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -377,7 +372,6 @@
     });
   }
 
-  // ---------- Khởi động ----------
   async function init() {
     try {
       const res = await fetch('/api/planets?limit=20');
@@ -395,20 +389,19 @@
             id: p.id, name: p.name, key, img, n: i,
             at: LOOK[key].at,
             size: LOOK[key].size,
-            amp: 0.05 + (i % 3) * 0.012,                 // biên độ trôi dọc cung quỹ đạo
-            w: 0.0004 + i * 0.00005,                     // tốc độ trôi
-            ph: i * 1.7,                                 // mỗi hành tinh lệch pha một chút
-            x: 0, y: 0, r: 10, frame: 20, baseX: 0, a: 1, b: 1,
+            amp: 0.045 + (i % 3) * 0.01,                
+            w: 0.00028 + i * 0.00003,                     
+            ph: i * 1.7,                                 
+            tt: 0, x: 0, y: 0, r: 10, frame: 20, baseX: 0, a: 1, b: 1,
           };
         });
       if (bodies.length === 0) throw new Error('empty');
     } catch (err) {
       console.warn('Không tải được danh sách hành tinh:', err);
-      section.hidden = true;                             // không có dữ liệu thì ẩn cả phần
+      section.hidden = true;                          
       return;
     }
 
-    // Mặt Trời nằm trong dữ liệu các ngôi sao; thiếu thì dải hành tinh vẫn chạy bình thường
     entries = bodies.slice();
     try {
       const res = await fetch('/api/stars?limit=50&q=sun');
@@ -426,7 +419,6 @@
     layout();
     new ResizeObserver(() => { layout(); redraw(); }).observe(stage);
 
-    // Chỉ chạy hoạt hình khi phần này đang nằm trong màn hình (đỡ tốn pin)
     new IntersectionObserver(([entry]) => {
       const was = visible;
       visible = entry.isIntersecting;
