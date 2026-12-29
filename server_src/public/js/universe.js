@@ -32,7 +32,6 @@
   ];
 
   const PALETTE = {
-    // không dùng vàng
     blue: "#8fb0ff",
     white: "#dbe6ff",
     peach: "#ffd6c2",
@@ -194,7 +193,7 @@
       glow(R * 0.3, "rgba(255,170,170,A)", 0.16);
       const arms = g.id === 1 ? 4 : 2,
         n = g.id === 1 ? 11000 : 4200;
-      const pitch = 0.23; // góc xoắn (rad)
+      const pitch = 0.23;
       for (let i = 0; i < n; i++) {
         const k = Math.floor(rnd() * arms);
         const t = Math.pow(rnd(), 0.8);
@@ -216,7 +215,6 @@
       }
       x.globalAlpha = 1;
       if (g.bar) {
-        // thanh sáng ở tâm
         x.save();
         x.rotate(0.45);
         x.scale(1, 0.26);
@@ -556,31 +554,6 @@
     if (sunItem) step(sunItem);
   }
 
-  function drawRing(it, sx, sy, baseR, t) {
-    const hv = it.hv || 0,
-      sl = it.sl || 0;
-    if (hv < 0.01 && sl < 0.01) return;
-    const amt = Math.max(hv, sl);
-    const R = baseR + 12 * (1 - amt);
-    ctx.lineWidth = 1.2 + 0.4 * amt;
-    ctx.beginPath();
-    ctx.arc(sx, sy, R, 0, TAU);
-    ctx.setLineDash([]);
-    ctx.strokeStyle =
-      "rgba(179,162,255," + (0.9 * hv * (1 - sl * 0.6)).toFixed(3) + ")";
-    ctx.stroke();
-    if (sl > 0.01) {
-      ctx.beginPath();
-      ctx.arc(sx, sy, R, 0, TAU);
-      ctx.setLineDash([4, 5]);
-      ctx.lineDashOffset = reduceMotion ? 0 : -t * 0.004;
-      ctx.strokeStyle = "rgba(179,162,255," + (0.95 * sl).toFixed(3) + ")";
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.lineDashOffset = 0;
-    }
-  }
-
   function draw(t) {
     if (!startT) startT = t;
     const dt = Math.min((t - lastT) / 1000 || 0.016, 0.1);
@@ -646,7 +619,6 @@
       const rHit = Math.max(Rpx, 9);
       if (al > 0.05)
         hitList.push({ item: g, x: sx, y: sy, r: Math.min(rHit, 400), pri: 3 });
-      drawRing(g, sx, sy, Math.max(Math.min(Rpx, 400), 10) + 6, t);
       if (al > 0.15 && Rpx < 700) gLabels.push({ g, sx, sy, Rpx });
     });
 
@@ -677,7 +649,6 @@
           r: Math.max(r * 2.2, 10),
           pri: 2,
         });
-        drawRing(s, sx, sy, r * 2.6 + 4, t);
         labels.push({
           txt: s.isSun ? "SUN · YOU ARE HERE" : s.name.toUpperCase(),
           x: sx + r * 2 + 8,
@@ -686,45 +657,6 @@
           a: starA,
         });
       });
-    }
-
-    const linkA = clamp((logz + 0.2) / 0.8, 0, 1);
-    if (linkA > 0.02) {
-      const [lx, ly] = toScreen(cam, 0, 0);
-      if (lx > 60 && lx < W - 60 && ly > 80 && ly < H - 30) {
-        const on = hovered === SOLAR_LINK;
-        const label = "SOLAR SYSTEM  \u2193";
-        ctx.font = FONT;
-        if ("letterSpacing" in ctx) ctx.letterSpacing = "2px";
-        const tw = ctx.measureText(label).width + 28;
-        if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
-        const bx0 = lx - tw / 2,
-          by0 = ly - 58;
-        ctx.globalAlpha = linkA;
-        ctx.fillStyle = on ? "rgba(106,76,255,0.55)" : "rgba(20,16,48,0.7)";
-        ctx.strokeStyle = on ? "rgba(179,162,255,1)" : "rgba(179,162,255,0.55)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.roundRect(bx0, by0, tw, 26, 13);
-        ctx.fill();
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-        text(
-          label,
-          lx,
-          by0 + 17,
-          on ? "#ffffff" : "rgba(226,230,255," + (0.9 * linkA).toFixed(2) + ")",
-          "center",
-        );
-        if (linkA > 0.5)
-          hitList.push({
-            item: SOLAR_LINK,
-            x: lx,
-            y: by0 + 13,
-            r: tw / 2 + 4,
-            pri: 5,
-          });
-      }
     }
 
     const placed = [];
@@ -879,7 +811,6 @@
       setTarget(pinchStart.t + Math.log10(d / pinchStart.d) * 2.2);
       return;
     }
-    // Giữ chuột trái và kéo: dời bản đồ theo tay
     if (drag && drag.id === ev.pointerId) {
       if (
         !dragging &&
@@ -891,7 +822,9 @@
         canvas.style.cursor = "grabbing";
         try {
           canvas.setPointerCapture(ev.pointerId);
-        } catch (e) {}
+        } catch (e) {
+          /* bỏ qua */
+        }
       }
       if (dragging) {
         const z = Math.pow(10, logz),

@@ -79,3 +79,9 @@
     font-size: 1rem;
   }
 }
+
+#photo-topics {
+  flex-wrap: wrap;
+  overflow: visible;
+  row-gap: 0.5rem;
+}
