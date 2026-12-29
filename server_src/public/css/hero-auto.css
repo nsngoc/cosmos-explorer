@@ -1,0 +1,358 @@
+#hero {
+  height: 26rem;
+  padding-top: 3.4rem;
+  padding-bottom: 2.4rem;
+  padding-left: clamp(3.2rem, 5vw, 4.4rem);
+  padding-right: clamp(3.2rem, 5vw, 4.4rem);
+}
+
+#hero-question {
+  max-width: 34ch;
+  font-size: clamp(1.8rem, 4.2vw, 3.1rem);
+  line-height: 1.18;
+}
+
+#step-card {
+  max-width: 82rem;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+  gap: 1.4rem 2.6rem;
+}
+#step-title {
+  font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+}
+#step-desc {
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+#step-fact {
+  font-size: 0.92rem;
+}
+
+#hero-timer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(106, 76, 255, 0), var(--nhan-sang));
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0.8;
+  transition: opacity 0.5s ease;
+}
+
+#hero-hint {
+  position: absolute;
+  left: clamp(3.2rem, 5vw, 4.4rem);
+  bottom: 1.5rem;
+  z-index: 2;
+  margin: 0;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(242, 243, 250, 0.7);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+#hero-hint.show {
+  opacity: 1;
+}
+
+#hero.holding {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grabbing;
+}
+#hero.holding #hero-timer {
+  opacity: 0.25;
+}
+
+@media (max-width: 800px) {
+  #hero {
+    height: 38rem;
+    padding: 3.6rem 1rem 4.2rem;
+  }
+  #step-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  #step-title {
+    font-size: 1.7rem;
+  }
+  #step-desc {
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+  #step-fact {
+    font-size: 0.86rem;
+    margin-top: 0.8rem;
+    padding-top: 0.7rem;
+  }
+  #hero .arrow {
+    top: auto;
+    bottom: 1.4rem;
+    transform: none;
+  }
+  #hero {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 90%,
+      rgba(0, 0, 0, 0.5) 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 90%,
+      rgba(0, 0, 0, 0.5) 100%
+    );
+  }
+  #hero-hint {
+    left: 1rem;
+  }
+  #hero-question {
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+  }
+}
+
+#hero .arrow {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+  animation: none;
+}
+#hero .arrow:hover:not(:disabled) {
+  background: transparent;
+  box-shadow: none;
+}
+#hero .arrow svg {
+  display: none;
+}
+#hero .arrow::before {
+  content: "";
+  position: absolute;
+  inset: 0.7rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff 0 22%,
+    rgba(214, 200, 255, 0.9) 38%,
+    rgba(150, 120, 255, 0.35) 62%,
+    rgba(106, 76, 255, 0) 80%
+  );
+  animation: star-breathe 6s ease-in-out infinite;
+}
+
+#hero .arrow::after {
+  content: "";
+  position: absolute;
+  inset: 0.1rem;
+  background:
+    linear-gradient(
+        to bottom,
+        transparent 6%,
+        rgba(235, 228, 255, 0.8) 50%,
+        transparent 94%
+      )
+      center / 1px 100% no-repeat,
+    linear-gradient(
+        to right,
+        transparent 6%,
+        rgba(235, 228, 255, 0.8) 50%,
+        transparent 94%
+      )
+      center / 100% 1px no-repeat;
+  animation:
+    star-spin 48s linear infinite,
+    star-breathe 6s ease-in-out infinite;
+}
+
+#hero .arrow:hover::before,
+#hero .arrow:hover::after {
+  filter: brightness(1.25);
+}
+#hero .arrow:focus-visible {
+  outline: 1px dashed var(--nhan-sang);
+  outline-offset: 2px;
+}
+
+#hero-prev::before,
+#hero-prev::after {
+  animation-delay:
+    0s,
+    -3s;
+  opacity: 0.7;
+}
+#hero-prev {
+  transform: translateY(-50%) scale(0.85);
+}
+
+@keyframes star-breathe {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+@keyframes star-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (max-width: 800px) {
+  #hero-prev {
+    transform: scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero .arrow::before,
+  #hero .arrow::after {
+    animation: none;
+  }
+}
+
+#hero {
+  --font-soft-title:
+    "Bookman Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-soft-body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+#hero h1 {
+  font-weight: 400;
+  letter-spacing: 0.5em;
+}
+
+#hero-question {
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+#step-title {
+  font-family: var(--font-soft-title);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.005em;
+  line-height: 1.2;
+}
+
+#step-chapter,
+#step-when,
+#step-count {
+  font-family: var(--font-soft-body);
+  font-weight: 400;
+}
+#step-when {
+  letter-spacing: 0.3em;
+}
+
+#step-idea {
+  font-family: var(--font-soft-title);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+#step-desc,
+#step-fact,
+#step-sources {
+  font-family: var(--font-soft-body);
+  font-weight: 300;
+  letter-spacing: 0.015em;
+}
+#step-desc {
+  line-height: 1.8;
+}
+#step-fact {
+  opacity: 0.78;
+}
+
+@keyframes soft-in {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+@keyframes soft-out {
+  from {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(-12px);
+  }
+}
+@keyframes dream-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+#hero-intro.from-right,
+#hero-intro.from-left,
+#step-card.from-right,
+#step-card.from-left {
+  animation:
+    soft-in 1.5s cubic-bezier(0.22, 0.61, 0.36, 1) both,
+    dream-float 11s ease-in-out infinite;
+}
+#hero-intro.leave-left,
+#hero-intro.leave-right,
+#step-card.leave-left,
+#step-card.leave-right {
+  animation: soft-out 0.7s ease-in forwards;
+}
+
+#hero-question.typing::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 0.12em;
+  vertical-align: -0.1em;
+  background: rgba(226, 230, 255, 0.85);
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero-intro.from-right,
+  #hero-intro.from-left,
+  #step-card.from-right,
+  #step-card.from-left,
+  #hero-intro.leave-left,
+  #hero-intro.leave-right,
+  #step-card.leave-left,
+  #step-card.leave-right {
+    animation: none;
+  }
+}

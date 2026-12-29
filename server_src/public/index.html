@@ -7,7 +7,10 @@
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="stylesheet" href="/css/planets.css" />
     <link rel="stylesheet" href="/css/universe.css" />
+    <link rel="stylesheet" href="/css/photos.css" />
     <link rel="stylesheet" href="/css/polish.css" />
+    <link rel="stylesheet" href="/css/dream.css" />
+    <link rel="stylesheet" href="/css/hero-auto.css" />
   </head>
 
   <body>
@@ -127,92 +130,114 @@
       </div>
     </section>
 
-    <section id="universe" aria-labelledby="universe-title">
-      <header class="solar-head">
-        <p class="eyebrow">Scroll to zoom</p>
-        <h2 id="universe-title">The Universe</h2>
-      </header>
+    <div id="page-grid">
+      <div id="page-main">
+        <section id="universe" aria-labelledby="universe-title">
+          <header class="solar-head">
+            <p class="eyebrow">Scroll to zoom</p>
+            <h2 id="universe-title">The Universe</h2>
+          </header>
 
-      <div id="uni-stage">
-        <canvas
-          id="uni-canvas"
-          role="img"
-          aria-label="Zoomable map from nearby galaxies down to the stars around the Sun. Scroll to zoom, click an object to read about it."
-        ></canvas>
-        <div id="uni-levels" role="group" aria-label="Zoom level">
-          <button type="button" data-step="-0.8" aria-label="Zoom out">
-            &minus;
-          </button>
-          <button type="button" data-log="-5.4" aria-pressed="false">
-            Galaxies
-          </button>
-          <button type="button" data-log="-2.5" aria-pressed="false">
-            Milky Way
-          </button>
-          <button type="button" data-log="0.4" aria-pressed="false">
-            Nearby stars
-          </button>
-          <button type="button" data-goto="#planets">
-            Solar System &darr;
-          </button>
-          <button type="button" data-step="0.8" aria-label="Zoom in">+</button>
-        </div>
+          <div id="uni-stage">
+            <canvas
+              id="uni-canvas"
+              role="img"
+              aria-label="Zoomable map from nearby galaxies down to the stars around the Sun. Scroll to zoom, click an object to read about it."
+            ></canvas>
+            <div id="uni-levels" role="group" aria-label="Zoom level">
+              <button type="button" data-step="-0.8" aria-label="Zoom out">
+                &minus;
+              </button>
+              <button type="button" data-log="-5.4" aria-pressed="false">
+                Galaxies
+              </button>
+              <button type="button" data-log="-2.5" aria-pressed="false">
+                Milky Way
+              </button>
+              <button type="button" data-log="0.4" aria-pressed="false">
+                Nearby stars
+              </button>
+              <button type="button" data-goto="#planets">
+                Solar System &darr;
+              </button>
+              <button type="button" data-step="0.8" aria-label="Zoom in">
+                +
+              </button>
+            </div>
+          </div>
+
+          <article id="uni-caption" aria-live="polite">
+            <div id="uni-intro">
+              <p class="eyebrow">From galaxies to stars</p>
+              <p class="intro-text">
+                Scroll to dive in. Click anything to read its story.
+              </p>
+            </div>
+            <div id="uni-detail" hidden>
+              <figure id="uni-photo-wrap" hidden>
+                <img id="uni-photo" alt="" width="640" height="256" />
+              </figure>
+              <div>
+                <p id="uni-type"></p>
+                <h3 id="uni-name"></h3>
+              </div>
+              <p id="uni-desc"></p>
+              <dl id="uni-stats"></dl>
+            </div>
+          </article>
+        </section>
+
+        <section id="planets" aria-labelledby="planets-title">
+          <header class="solar-head">
+            <p class="eyebrow">Our neighbourhood</p>
+            <h2 id="planets-title">The Solar System</h2>
+          </header>
+
+          <div id="solar-stage">
+            <canvas
+              id="solar-canvas"
+              aria-label="Map of the solar system. Click a world."
+            ></canvas>
+          </div>
+          <p class="swipe-hint">Swipe sideways to travel outward</p>
+
+          <article id="planet-caption" aria-live="polite">
+            <div id="planet-intro">
+              <p class="eyebrow">Eight worlds, one star</p>
+              <p class="intro-text">Choose a world, and read its story.</p>
+            </div>
+            <div id="planet-detail" hidden>
+              <img id="planet-img" alt="" width="150" height="150" />
+              <div>
+                <p id="planet-type"></p>
+                <h3 id="planet-name"></h3>
+                <p id="planet-desc"></p>
+              </div>
+              <dl id="planet-stats"></dl>
+            </div>
+          </article>
+        </section>
       </div>
 
-      <article id="uni-caption" aria-live="polite">
-        <div id="uni-intro">
-          <p class="eyebrow">From galaxies to stars</p>
-          <p class="intro-text">
-            Scroll to dive in. Click anything to read its story.
-          </p>
+      <aside id="photo-rail" aria-labelledby="photo-title">
+        <div class="photo-head">
+          <p class="eyebrow">From NASA's archive</p>
+          <h2 id="photo-title">Photo Stream</h2>
         </div>
-        <div id="uni-detail" hidden>
-          <figure id="uni-photo-wrap" hidden>
-            <img id="uni-photo" alt="" width="640" height="256" />
-          </figure>
-          <div>
-            <p id="uni-type"></p>
-            <h3 id="uni-name"></h3>
-          </div>
-          <p id="uni-desc"></p>
-          <dl id="uni-stats"></dl>
+        <div id="photo-topics" role="group" aria-label="Photo topic"></div>
+        <div id="photo-list-wrap">
+          <div id="photo-list"></div>
+          <div id="photo-status" hidden></div>
+          <div id="photo-sentinel"></div>
         </div>
-      </article>
-    </section>
-
-    <section id="planets" aria-labelledby="planets-title">
-      <header class="solar-head">
-        <p class="eyebrow">Our neighbourhood</p>
-        <h2 id="planets-title">The Solar System</h2>
-      </header>
-
-      <div id="solar-stage">
-        <canvas
-          id="solar-canvas"
-          aria-label="Map of the solar system. Click a world."
-        ></canvas>
-      </div>
-      <p class="swipe-hint">Swipe sideways to travel outward</p>
-
-      <article id="planet-caption" aria-live="polite">
-        <div id="planet-intro">
-          <p class="eyebrow">Eight worlds, one star</p>
-          <p class="intro-text">Choose a world, and read its story.</p>
-        </div>
-        <div id="planet-detail" hidden>
-          <img id="planet-img" alt="" width="150" height="150" />
-          <div>
-            <p id="planet-type"></p>
-            <h3 id="planet-name"></h3>
-            <p id="planet-desc"></p>
-          </div>
-          <dl id="planet-stats"></dl>
-        </div>
-      </article>
-    </section>
+      </aside>
+    </div>
 
     <script src="/js/app.js"></script>
     <script src="/js/planets.js"></script>
     <script src="/js/universe.js"></script>
+    <script src="/js/photos.js"></script>
+    <script src="/js/dream.js"></script>
+    <script src="/js/hero-auto.js"></script>
   </body>
 </html>

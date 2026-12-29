@@ -1,0 +1,212 @@
+#page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  column-gap: 1.5rem;
+  align-items: start;
+  max-width: 96rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+#page-main {
+  min-width: 0;
+}
+
+#page-main #universe,
+#page-main #planets {
+  padding-left: 0;
+  padding-right: 0;
+  max-width: none;
+}
+
+#photo-rail {
+  --font-data: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  position: sticky;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 2rem);
+  min-height: 26rem;
+  margin-top: 2rem;
+  border: 1px solid var(--vien);
+  border-radius: 1rem;
+  background: rgba(10, 13, 28, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+.photo-head {
+  padding: 1.1rem 1.1rem 0.7rem;
+}
+
+.photo-head .eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--nhan-sang);
+}
+
+.photo-head h2 {
+  margin: 0;
+  font-family: "Bookman Old Style", "Palatino Linotype", Georgia, serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+#photo-topics {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0 1.1rem 0.8rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#photo-topics::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-topic {
+  flex: none;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid var(--vien);
+  background: transparent;
+  color: var(--chu-phu);
+  font-family: var(--font-data);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+.photo-topic:hover:not(:disabled) {
+  background: rgba(106, 76, 255, 0.18);
+  color: var(--chu);
+}
+.photo-topic[aria-pressed="true"] {
+  background: rgba(106, 76, 255, 0.3);
+  border-color: var(--nhan-sang);
+  color: var(--chu);
+}
+
+#photo-list-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 1.1rem 1.1rem;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #2b2f4a transparent;
+}
+
+#photo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.photo-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--vien);
+  border-radius: 0.8rem;
+  background: var(--nen-2);
+  color: inherit;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 0.4s ease;
+}
+.photo-card.ready {
+  opacity: 1;
+  transform: none;
+}
+.photo-card:hover,
+.photo-card:focus-visible {
+  border-color: rgba(179, 162, 255, 0.55);
+  outline: none;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--nen-3);
+  transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.photo-card:hover img {
+  transform: scale(1.04);
+}
+.photo-card {
+  overflow: hidden;
+}
+
+.photo-cap {
+  padding: 0.7rem 0.85rem 0.8rem;
+}
+.photo-title {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.photo-meta {
+  margin: 0;
+  font-family: var(--font-data);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--chu-phu);
+}
+
+#photo-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 1rem 0 0.4rem;
+  font-family: var(--font-data);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--chu-phu);
+}
+#photo-status button {
+  padding: 0.3rem 0.9rem;
+  font-size: 0.75rem;
+}
+#photo-sentinel {
+  height: 1px;
+}
+
+@media (min-width: 1100px) and (max-width: 1599px) {
+  #page-main #universe,
+  #page-main #planets {
+    display: block;
+  }
+  #page-main #uni-caption,
+  #page-main #planet-caption {
+    position: static;
+    margin-top: 1.2rem;
+  }
+}
+
+/* ---------- Màn hình hẹp: cột ảnh xuống dưới cùng ---------- */
+@media (max-width: 1099px) {
+  #page-grid {
+    display: block;
+    padding: 0 1.25rem;
+  }
+  #photo-rail {
+    position: static;
+    height: 34rem;
+    margin: 1rem 0 2.5rem;
+  }
+}
