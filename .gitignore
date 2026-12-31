@@ -12,3 +12,4 @@ local.properties
 **/data/favorites.json
 **/data/*.tmp
 **/uploads/
+**/gradle-daemon-jvm.properties
