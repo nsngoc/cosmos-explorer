@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.os.Build
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -13,7 +14,15 @@ import java.net.URL
 class ApiException(message: String) : Exception(message)
 
 object Api {
-    const val BASE_URL = "http://10.0.2.2:3000"
+    private fun isEmulator(): Boolean =
+        Build.FINGERPRINT.contains("generic") ||
+                Build.FINGERPRINT.contains("emulator") ||
+                Build.FINGERPRINT.contains("sdk_gphone") ||
+                Build.HARDWARE.contains("ranchu") ||
+                Build.HARDWARE.contains("goldfish")
+
+    val BASE_URL: String =
+        if (isEmulator()) "http://10.0.2.2:3000" else "http://127.0.0.1:3000"
 
     private lateinit var prefs: SharedPreferences
 
@@ -101,7 +110,8 @@ object Api {
     }
 
     suspend fun loadBitmap(path: String): Bitmap? = withContext(Dispatchers.IO) {
-        val conn = URL(BASE_URL + path).openConnection() as HttpURLConnection
+        val full = if (path.startsWith("http")) path else BASE_URL + path
+        val conn = URL(full).openConnection() as HttpURLConnection
         conn.connectTimeout = 5000
         conn.readTimeout = 15000
         try {
@@ -117,6 +127,26 @@ object Api {
             null
         } finally {
             conn.disconnect()
+        }
+    }
+
+    suspend fun thumbnailFor(detailUrl: String, title: String): String? {
+        return try {
+            val detail = request("GET", detailUrl)
+            for (key in listOf("thumbnail", "image_url", "image")) {
+                val v = detail.optString(key, "")
+                if (v.startsWith("/") || v.startsWith("http")) return v
+            }
+            val query = detail.optString("image_query", "").ifEmpty { title }
+            val res = request("GET", "/api/nasa/images?limit=8&q=" + java.net.URLEncoder.encode(query, "UTF-8"))
+            val data = res.getJSONArray("data")
+            for (i in 0 until data.length()) {
+                val url = data.getJSONObject(i).optString("thumbnail_url", "")
+                if (url.isNotEmpty()) return url
+            }
+            null
+        } catch (e: Exception) {
+            null
         }
     }
 
