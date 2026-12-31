@@ -15,9 +15,21 @@
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse 30% 40% at 0% 45%, rgba(255, 120, 80, 0.12), transparent 70%),
-    radial-gradient(ellipse 45% 40% at 55% 40%, rgba(106, 76, 255, 0.14), transparent 70%),
-    radial-gradient(ellipse 35% 35% at 90% 55%, rgba(74, 168, 255, 0.08), transparent 70%);
+    radial-gradient(
+      ellipse 30% 40% at 0% 45%,
+      rgba(255, 120, 80, 0.12),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 40% at 55% 40%,
+      rgba(106, 76, 255, 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 35% 35% at 90% 55%,
+      rgba(74, 168, 255, 0.08),
+      transparent 70%
+    );
 }
 
 .solar-head {
@@ -49,14 +61,23 @@
     align-items: start;
   }
 
-  .solar-head       { grid-column: 1 / -1; }
-  #solar-stage      { grid-column: 1; grid-row: 2; }
+  .solar-head {
+    grid-column: 1 / -1;
+  }
+  #solar-stage {
+    grid-column: 1;
+    grid-row: 2;
+  }
 
-  #planet-caption   { grid-column: 2; grid-row: 2; align-self: start; }
+  #planet-caption {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+  }
 }
 
 #solar-stage {
-  overflow-x: auto;              
+  overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
   border-radius: 1rem;
@@ -175,7 +196,10 @@
 
 #planet-stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));    /* hai cột gọn, khung không bị trống */
+  grid-template-columns: repeat(
+    2,
+    minmax(0, 1fr)
+  ); /* hai cột gọn, khung không bị trống */
   gap: 0.8rem 1.2rem;
   grid-column: 1 / -1;
   margin: 0;
@@ -183,7 +207,9 @@
   border-top: 1px solid var(--vien);
 }
 
-#planet-stats > div { min-width: 0; }
+#planet-stats > div {
+  min-width: 0;
+}
 
 #planet-stats dt {
   font-family: var(--font-data);
@@ -201,8 +227,14 @@
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 #planet-caption.swap > div {
@@ -225,5 +257,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #planet-caption.swap > div { animation: none; }
+  #planet-caption.swap > div {
+    animation: none;
+  }
 }
