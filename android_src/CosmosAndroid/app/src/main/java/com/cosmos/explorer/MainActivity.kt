@@ -14,6 +14,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -62,7 +64,17 @@ fun App() {
                     Text("Sign out")
                 }
             }
-            PlanetList()
+            var tab by remember { mutableStateOf(0) }
+            TabRow(selectedTabIndex = tab) {
+                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Planets") })
+                Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Community") })
+                Tab(selected = tab == 2, onClick = { tab = 2 }, text = { Text("Favorites") })
+            }
+            when (tab) {
+                0 -> PlanetList()
+                1 -> Community()
+                else -> Favorites()
+            }
         }
     }
 }

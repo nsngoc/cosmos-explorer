@@ -2,6 +2,8 @@ package com.cosmos.explorer
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -95,6 +97,26 @@ object Api {
         } catch (e: ApiException) {
             val m = e.message.orEmpty()
             if (!m.contains("Already in favorites") && !m.contains("Not in favorites")) throw e
+        }
+    }
+
+    suspend fun loadBitmap(path: String): Bitmap? = withContext(Dispatchers.IO) {
+        val conn = URL(BASE_URL + path).openConnection() as HttpURLConnection
+        conn.connectTimeout = 5000
+        conn.readTimeout = 15000
+        try {
+            if (conn.responseCode >= 400) return@withContext null
+            val bytes = conn.inputStream.readBytes()
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+            var sample = 1
+            while (bounds.outWidth / sample > 1000) sample *= 2
+            val opts = BitmapFactory.Options().apply { inSampleSize = sample }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
+        } catch (e: Exception) {
+            null
+        } finally {
+            conn.disconnect()
         }
     }
 
