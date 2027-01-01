@@ -6,7 +6,7 @@ Cosmos Explorer is a small encyclopedia of space with three clients that share o
 
 ## Presentation video
 
-[![Cosmos Explorer presentation video](docs/video-thumbnail.png)](VIDEO_URL_HERE)
+[![Cosmos Explorer presentation video](docs/video-thumbnail.jpg)](https://youtu.be/9pDfC8DdvfE)
 
 ## Project overview
 
