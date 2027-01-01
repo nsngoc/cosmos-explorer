@@ -1,6 +1,8 @@
 # Cosmos Explorer
 
 **An Interactive Encyclopedia of the Universe**
+Course: Network-Based Application Design
+Author: 阮彩玉, student ID: 412415019
 
 Cosmos Explorer is a small encyclopedia of space with three clients that share one server: a **web browser** page, an **Electron** desktop app and an **Android** app. Everything you do in one client (a favourite, a post, a like) is stored on the server and shows up in the others.
 
@@ -29,7 +31,7 @@ Cosmos Explorer is a small encyclopedia of space with three clients that share o
 
 | Part | Status |
 |---|---|
-| Server (36 APIs, JSON storage, scrypt passwords) | Done |
+| Server (37 APIs, JSON storage, scrypt passwords) | Done |
 | Browser client | Done |
 | Electron client (Chromium window on the server) | Done |
 | Android client: sign in, planets with favourites, community feed and likes, favourites list | Done |
@@ -106,7 +108,8 @@ The app declares `targetSdk 36`. On Android 17 (API 37) apps that target 37 need
 ## Documentation
 
 - [docs/SPECIFICATIONS.md](docs/SPECIFICATIONS.md): requirements and the full API reference.
-- docs/ also contains the presentation slides and [docs/IMAGE-CREDITS.md](docs/IMAGE-CREDITS.md).
+- [docs/Cosmos-Explorer.pdf](docs/Cosmos-Explorer.pdf): presentation slides.
+- [docs/IMAGE-CREDITS.md](docs/IMAGE-CREDITS.md): image credits.
 
 ## Credits
 
